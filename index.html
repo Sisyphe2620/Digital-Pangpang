@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>电子胖胖</title>
-<meta name="theme-color" content="#FF7A2F">
+<meta name="theme-color" content="#EFE8DC">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -13,115 +15,162 @@
 <meta name="apple-mobile-web-app-title" content="电子胖胖">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{--bg:#FFF7EE;--card:#FFFFFF;--ink:#2B2118;--muted:#8C7B6B;--line:#F1E3D3;--accent:#FF7A2F;--accent-ink:#fff;--soft:#FFE9D9;--up:#E5484D;--down:#22A06B;--shadow:0 2px 10px rgba(120,70,20,.08)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1714;--card:#272019;--ink:#F6EDE3;--muted:#B09C89;--line:#3A2F26;--accent:#FF8A45;--soft:#3B2A1E;--up:#FF6369;--down:#3DD68C;--shadow:none}}
-:root[data-theme="dark"]{--bg:#1C1714;--card:#272019;--ink:#F6EDE3;--muted:#B09C89;--line:#3A2F26;--accent:#FF8A45;--soft:#3B2A1E;--up:#FF6369;--down:#3DD68C;--shadow:none}
+:root{--bg:#EFE8DC;--card:#FBF8F2;--ink:#141414;--muted:#8A8276;--line:#E6DECF;--accent:#7B6CF6;--accent-ink:#fff;--soft:#ECE6FB;--up:#E8553D;--down:#2F8A57;--y:#F6C343}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",sans-serif}
+.title,.hero h2,.sech h3,.cat b,.price,.stat b,.dhead .pname,.sheet h2,.rec .p b,.panel h3,.pill{font-family:Anton,Impact,"PingFang SC","Noto Sans SC",sans-serif;font-weight:900;font-synthesis:none;letter-spacing:.3px}
 button{font:inherit;color:inherit;cursor:pointer}
 input,select{font:inherit;font-size:16px;color:var(--ink)}
-.wrap{max-width:640px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 110px)}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:1px}
-.logo svg{width:40px;height:40px}
-.icon-btn{border:0;background:var(--card);width:40px;height:40px;border-radius:12px;box-shadow:var(--shadow);font-size:18px;display:grid;place-items:center}
-.search{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:0 14px;box-shadow:var(--shadow);border:1.5px solid transparent}
-.search:focus-within{border-color:var(--accent)}
-.search input{flex:1;border:0;outline:0;background:transparent;padding:13px 0}
-.search .x{border:0;background:none;color:var(--muted);font-size:18px;padding:4px}
-.tags{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-.tags::-webkit-scrollbar{display:none}
-.chip{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 13px;font-size:14px;white-space:nowrap}
-.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.chip.ghost{border-style:dashed;color:var(--muted)}
-.bar{display:flex;align-items:center;justify-content:space-between;margin:10px 0;color:var(--muted);font-size:14px}
-.sort{border:0;background:var(--soft);color:var(--accent);font-weight:700;border-radius:10px;padding:7px 12px;font-size:14px}
-.list{display:flex;flex-direction:column;gap:10px}
-.card{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:center;border:0;text-align:left;width:100%}
+.wrap{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 110px)}
+.hello{font-size:15px;color:#3a352e;margin-bottom:2px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.title{margin:0;font-size:31px;line-height:1.15}
+.pill{background:#fff;border-radius:999px;padding:7px 14px;font-size:17px;flex:none}
+.hero{position:relative;background:var(--accent);color:#fff;border-radius:22px;padding:18px;min-height:156px;overflow:hidden}
+.hero-txt{position:relative;z-index:1;width:60%}
+.hero h2{margin:0 0 6px;font-size:23px}
+.hero p{margin:0 0 14px;font-size:13px;line-height:1.5}
+.pillbtn{border:0;background:#141414;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
+.hero-art{position:absolute;right:-8px;bottom:-10px;width:50%;max-width:200px}
+.hero-art svg{width:100%;height:auto;display:block}
+.search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 16px;margin-top:14px;border:1.5px solid transparent}
+.search:focus-within{border-color:var(--ink)}
+.search svg{width:18px;height:18px;flex:none}
+.search input{flex:1;border:0;outline:0;background:transparent;padding:12px 0}
+.search .x{border:0;background:none;color:var(--muted);font-size:16px;padding:4px}
+.sech{display:flex;align-items:center;justify-content:space-between;margin:22px 0 10px}
+.sech h3{margin:0;font-size:22px}
+.see{border:0;background:none;color:#5b554c;font-size:13px;padding:4px}
+.cats{display:flex;gap:10px;overflow-x:auto;margin:0 -18px;padding:4px 18px 8px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;width:104px;height:120px;border:0;border-radius:16px;padding:8px 11px 10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;position:relative;overflow:hidden;text-align:left;outline:3px solid transparent;outline-offset:2px}
+.cat .art{position:absolute;top:-6px;right:-8px;width:82px;height:82px}
+.cat b{font-size:17px;position:relative;line-height:1.2}
+.cat small{font-size:11px;opacity:.85;position:relative}
+.cat.on{outline-color:var(--ink)}
+.cat.add{background:transparent;border:2px dashed #C9BFAE;color:#6b6358;justify-content:center;align-items:center;gap:4px}
+.cat.add span{font-size:30px;line-height:1}
+.cat.add b{font-size:14px}
+.count{font-size:13px;color:var(--muted);margin:-4px 2px 10px}
+.sort{border:0;background:#141414;color:#fff;border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700}
+.list{display:flex;flex-direction:column;background:var(--card);border-radius:22px;padding:2px 14px}
+.card{display:flex;gap:12px;align-items:center;border:0;background:none;text-align:left;width:100%;padding:12px 0;border-top:1px solid var(--line)}
+.card:first-child{border-top:0}
+.pic{width:48px;height:48px;border-radius:50%;flex:none;overflow:hidden;display:grid;place-items:center}
+.pic .art{width:58px;height:58px}
 .card .info{flex:1;min-width:0}
-.brandname{font-size:12px;color:var(--accent);font-weight:700;margin-bottom:2px}
+.brandname{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.5px}
 .pname{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.meta{font-size:12px;color:var(--muted);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{font-size:12px;color:var(--muted);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .right{text-align:right;flex:none}
-.price{font-size:20px;font-weight:800}
+.price{font-size:21px}
 .delta{font-size:12px;font-weight:700}
 .up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
 .spark{display:block;margin-top:4px;margin-left:auto}
-.empty{text-align:center;color:var(--muted);padding:50px 20px;line-height:1.8}
-.empty svg{width:90px;height:90px;opacity:.9}
-.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);border:0;background:var(--accent);color:#fff;border-radius:999px;padding:15px 28px;font-size:17px;font-weight:800;box-shadow:0 6px 18px rgba(255,122,47,.4);z-index:5;white-space:nowrap}
-/* detail */
-.dhead{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.badge{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;color:#fff;background:var(--down);border-radius:999px;padding:2px 8px}
+.empty{text-align:center;color:var(--muted);padding:26px 16px;line-height:1.8}
+.empty .art{width:120px;height:120px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:8px;background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:6px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:10}
+.nav button{white-space:nowrap;border:0;background:#fff;width:48px;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px;font-weight:700;box-shadow:inset 0 0 0 1px var(--line)}
+.nav button svg{width:22px;height:22px;flex:none}
+.nav button.on{background:#141414;color:#fff;width:auto;padding:0 18px 0 14px;box-shadow:none}
+.nav button.cam{background:var(--accent);color:#fff;box-shadow:none}
+.dhead{display:flex;align-items:center;gap:10px;margin-bottom:12px}
 .dhead .t{flex:1;min-width:0}
-.dhead .t .pname{font-size:19px;white-space:normal}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
-.stat{background:var(--card);border-radius:12px;padding:10px 6px;text-align:center;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:16px}
-.stat span{font-size:11px;color:var(--muted)}
-.panel{background:var(--card);border-radius:16px;padding:12px;box-shadow:var(--shadow);margin-bottom:12px}
-.panel h3{margin:2px 4px 8px;font-size:15px}
+.dhead .pname{font-size:25px;white-space:normal;line-height:1.2}
+.icon-btn{border:0;background:#fff;width:42px;height:42px;border-radius:50%;font-size:20px;display:grid;place-items:center;flex:none}
+.icon-btn.sm{width:34px;height:34px;font-size:14px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;padding:0 0 8px}
+.chip{border:0;background:#fff;border-radius:999px;padding:7px 12px;font-size:13px;display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c,#999)}
+.chip.on{background:#141414;color:#fff}
+.chip.ghost{background:transparent;border:1.5px dashed #C9BFAE;color:#6b6358}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 12px}
+.stat{border-radius:16px;padding:12px 4px;text-align:center;color:#fff}
+.stat:nth-child(1){background:var(--accent)}.stat:nth-child(2){background:#3F6E57}.stat:nth-child(3){background:#E8553D}.stat:nth-child(4){background:var(--y);color:var(--ink)}
+.stat b{display:block;font-size:18px;color:inherit!important}
+.stat span{font-size:11px;opacity:.9}
+.panel{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px}
+.panel h3{margin:0 2px 8px;font-size:19px}
 .chart{width:100%;height:auto;display:block}
 .chart .grid{stroke:var(--line);stroke-width:1}
 .chart .lbl{fill:var(--muted);font-size:10px}
 .chart .line{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
-.chart .area{fill:var(--accent);opacity:.12}
+.chart .area{fill:var(--accent);opacity:.14}
 .chart .pt{stroke:var(--card);stroke-width:2}
 .chart .plbl{fill:var(--ink);font-size:10px;font-weight:700}
-.rec{display:flex;align-items:center;gap:10px;padding:10px 4px;border-top:1px solid var(--line)}
+.rec{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
 .rec:first-of-type{border-top:0}
-.rec .thumb{width:46px;height:46px;border-radius:10px;object-fit:cover;background:var(--soft);flex:none;border:0;padding:0}
+.rec .thumb{width:46px;height:46px;border-radius:12px;object-fit:cover;background:var(--bg);flex:none;border:0;padding:0}
 .rec .mid{flex:1;min-width:0}
 .rec .d{font-weight:700;font-size:14px}
 .rec .s{font-size:12px;color:var(--muted);margin-top:3px}
-.linkbtn{border:0;background:var(--soft);color:var(--accent);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:700}
 .rec .p{text-align:right;flex:none}
-.rec .p b{font-size:17px;display:block}
+.rec .p b{font-size:18px;display:block}
+.linkbtn{border:0;background:var(--bg);color:var(--ink);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.linkbtn.danger{color:var(--up)}
 .mini{border:0;background:none;color:var(--muted);font-size:16px;padding:6px}
-.actions{display:flex;gap:10px;margin-top:6px}
-.btn{flex:1;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:16px;background:var(--accent);color:#fff}
-.btn.sec{background:var(--card);color:var(--ink);box-shadow:var(--shadow)}
-.btn.danger{background:transparent;color:var(--up);box-shadow:none;font-weight:600}
-/* sheet */
-.mask{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
-.sheet{background:var(--bg);width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(env(safe-area-inset-bottom) + 18px);animation:rise .2s ease-out}
-.sheet h2{margin:0 0 12px;font-size:19px;display:flex;justify-content:space-between;align-items:center}
+.target{display:flex;align-items:center;gap:10px}
+.target .tx{flex:1;font-size:14px;line-height:1.6}
+.target .tx b{font-size:17px}
+.actions{display:flex;gap:10px;margin-top:8px}
+.btn{flex:1;border:0;border-radius:999px;padding:15px;font-weight:700;font-size:16px;background:#141414;color:#fff}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn.danger{background:transparent;color:var(--up);font-weight:600}
+.mask{position:fixed;inset:0;background:rgba(20,20,20,.45);z-index:20;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 18px calc(env(safe-area-inset-bottom) + 18px);animation:rise .2s ease-out}
+.sheet h2{margin:0 0 14px;font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .center{align-items:center}
-.center .sheet{border-radius:20px;width:calc(100% - 32px);max-width:420px;padding:18px}
+.center .sheet{border-radius:24px;width:calc(100% - 32px);max-width:420px;padding:20px}
 @keyframes rise{from{transform:translateY(30px);opacity:.6}}@keyframes fade{from{opacity:0}}
 .field{margin-bottom:10px}
-.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 5px 2px}
-.field input,.field select{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;outline:0}
-.field input:focus{border-color:var(--accent)}
+.field label{display:block;font-size:13px;color:var(--muted);margin:0 0 5px 4px}
+.field input,.field select{width:100%;border:1.5px solid transparent;background:#fff;border-radius:14px;padding:11px 13px;outline:0}
+.field input:focus{border-color:var(--ink)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .photo-box{display:flex;gap:10px;margin-bottom:12px}
-.photo-box .pv{width:96px;height:96px;border-radius:14px;object-fit:cover;background:var(--soft);flex:none}
+.photo-box .pv{width:96px;height:96px;border-radius:16px;object-fit:cover;background:#fff;flex:none}
 .photo-box .bs{flex:1;display:flex;flex-direction:column;gap:8px}
-.pick{border:1.5px dashed var(--accent);background:var(--soft);color:var(--accent);border-radius:12px;padding:12px;font-weight:800}
-.status{font-size:13px;color:var(--muted);min-height:18px;margin:-4px 2px 10px}
+.pick{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:12px;font-weight:700}
+.pick+.pick{background:#fff!important;color:var(--ink)}
+.status{font-size:13px;color:var(--muted);min-height:18px;margin:-4px 4px 10px}
 .status.ok{color:var(--down)}.status.err{color:var(--up)}
-.hint{background:var(--card);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:10px;border:1.5px solid var(--line)}
+.hint{background:#fff;border-radius:14px;padding:10px 12px;font-size:13px;margin-bottom:10px}
 .hint b{color:var(--accent)}
 .sugs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.tagrow{display:flex;align-items:center;gap:8px;padding:10px 4px;border-top:1px solid var(--line)}
+.sugs .chip{background:var(--bg)}
+.tagrow{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
 .tagrow:first-child{border-top:0}
-.tagrow span{flex:1;font-weight:600}
+.tagrow span{flex:1;font-weight:700}
 .tagrow small{color:var(--muted)}
+.swatch{width:46px;height:46px;border-radius:14px;border:0;padding:0;overflow:hidden;flex:none;display:grid;place-items:center}
+.swatch .art{width:56px;height:56px}
 .addrow{display:flex;gap:8px;margin-bottom:10px}
-.addrow input{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;outline:0}
-.addrow button{border:0;background:var(--accent);color:#fff;border-radius:12px;padding:0 16px;font-weight:800}
-.note{font-size:12px;color:var(--muted);line-height:1.6;margin:4px 2px 12px}
+.addrow input{flex:1;border:1.5px solid transparent;background:#fff;border-radius:999px;padding:11px 16px;outline:0}
+.addrow button{border:0;background:#141414;color:#fff;border-radius:999px;padding:0 18px;font-weight:700}
+.note{font-size:12px;color:var(--muted);line-height:1.6;margin:4px 4px 12px}
+.lbl2{font-size:13px;color:var(--muted);margin:0 4px 8px}
+.artgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.artgrid button{aspect-ratio:1;border:0;border-radius:14px;padding:0;overflow:hidden;outline:3px solid transparent;outline-offset:2px;display:grid;place-items:center}
+.artgrid button.on{outline-color:var(--ink)}
+.artgrid .art{width:100%;height:100%}
+.colors{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.colors button{width:38px;height:38px;border-radius:50%;border:0;outline:3px solid transparent;outline-offset:2px}
+.colors button.on{outline-color:var(--ink)}
+.preview{display:flex;justify-content:center;margin-bottom:16px}
+.ol *{stroke:#fff!important;stroke-width:8px!important}
 .viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:40;display:flex;align-items:center;justify-content:center}
 .viewer img{max-width:100%;max-height:100%}
-.badge{display:inline-block;margin-top:4px;font-size:11px;font-weight:800;color:#fff;background:var(--down);border-radius:999px;padding:2px 8px}
-.alertbar{display:flex;align-items:center;gap:8px;width:100%;border:0;background:var(--down);color:#fff;border-radius:14px;padding:11px 14px;margin-top:10px;font-weight:700;font-size:14px;text-align:left}
-.target{display:flex;align-items:center;gap:10px}
-.target .tx{flex:1;font-size:14px}
-.target .tx b{font-size:17px}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:14px;z-index:50;animation:fade .2s}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);background:#141414;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:50;animation:fade .2s;white-space:nowrap}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="htL" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="#fff"/><circle cx="2.5" cy="2.5" r="0.95" fill="#111"/></pattern>
+<pattern id="htM" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#fff"/><circle cx="2" cy="2" r="1.3" fill="#111"/></pattern>
+<pattern id="htD" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="4" fill="#111"/><circle cx="2" cy="2" r="1.05" fill="#fff"/></pattern>
+</defs></svg>
 <div id="layer"></div>
 <input type="file" id="fileCam" accept="image/*" capture="environment" hidden>
 <input type="file" id="fileLib" accept="image/*" hidden>
@@ -135,6 +184,42 @@ const norm=s=>String(s||'').toLowerCase().replace(/\s+/g,'');
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const MASCOT=`<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="36" rx="27" ry="24" fill="#FF7A2F"/><ellipse cx="32" cy="40" rx="17" ry="13" fill="#FFB27D"/><circle cx="22" cy="30" r="3.6" fill="#2B2118"/><circle cx="42" cy="30" r="3.6" fill="#2B2118"/><circle cx="23.2" cy="28.8" r="1.2" fill="#fff"/><circle cx="43.2" cy="28.8" r="1.2" fill="#fff"/><ellipse cx="15" cy="38" rx="4.5" ry="3" fill="#FF5A5F" opacity=".55"/><ellipse cx="49" cy="38" rx="4.5" ry="3" fill="#FF5A5F" opacity=".55"/><path d="M27 39q5 5 10 0" stroke="#2B2118" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M24 13q8-9 16 0" stroke="#FF7A2F" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ===== 黑白网点波普插图 ===== */
+const PALETTE=['#7B6CF6','#3F6E57','#F6C343','#E8553D','#5B7BD5','#F08BB4','#EE8A3C','#2F2F2F'];
+const ACCENT={'#7B6CF6':'#F6C343','#3F6E57':'#F6C343','#F6C343':'#E8553D','#E8553D':'#F6C343','#5B7BD5':'#F08BB4','#F08BB4':'#7B6CF6','#EE8A3C':'#7B6CF6','#2F2F2F':'#E8553D'};
+const accentFor=c=>ACCENT[c]||'#F6C343';
+function inkOn(c){const h=c.replace('#','');const r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return (r*299+g*587+b*114)/1000>170?'#141414':'#fff'}
+const ART={
+ cart:{n:'购物车',s:`<path d="M10 30h12l12 52h54" fill="none"/><rect x="36" y="14" width="13" height="30" rx="3" fill="url(#htD)" transform="rotate(-14 42 30)"/><circle cx="70" cy="32" r="13" fill="url(#htM)"/><path d="M24 40h78l-9 34H32z" fill="url(#htL)"/><path d="M46 40l3 34M66 40v34M86 40l-3 34M28 57h70" fill="none"/><circle cx="42" cy="94" r="8" fill="#111"/><circle cx="82" cy="94" r="8" fill="#111"/><circle cx="42" cy="94" r="2.5" fill="#fff"/><circle cx="82" cy="94" r="2.5" fill="#fff"/>`},
+ bag:{n:'购物袋',s:`<path d="M44 44V34a16 16 0 0132 0v10" fill="none"/><path d="M26 42h68l6 62H20z" fill="url(#htL)"/><text x="60" y="88" text-anchor="middle" font-size="32" fill="#111" font-family="Anton,Impact,sans-serif">%</text>`},
+ apple:{n:'水果',s:`<path d="M60 40C42 26 18 38 22 66c4 26 24 38 38 30 14 8 34-4 38-30 4-28-20-40-38-26z" fill="url(#htM)"/><ellipse cx="40" cy="58" rx="6" ry="11" fill="#fff" transform="rotate(20 40 58)"/><path d="M60 40q2-14 8-22" fill="none"/><path d="M66 30q14-14 28-6-12 14-28 6z" fill="url(#htD)"/>`},
+ carrot:{n:'蔬菜',s:`<circle cx="36" cy="46" r="17" fill="url(#htL)"/><path d="M29 31l7 5 7-5" fill="none"/><path d="M26 100L70 44c8-8 22-2 20 10L32 104c-4 2-8 0-6-4z" fill="url(#htM)"/><path d="M48 72l8 4M58 60l8 4M40 84l7 3" fill="none"/><path d="M80 46q-2-22 10-30-2 18-4 28zM84 50q14-14 28-10-14 10-24 14zM78 44q-14-12-10-28 8 12 12 26z" fill="url(#htD)"/>`},
+ meat:{n:'肉类',s:`<g transform="rotate(-35 60 60)"><rect x="74" y="54" width="28" height="12" fill="#fff"/><circle cx="104" cy="52" r="7" fill="#fff"/><circle cx="104" cy="68" r="7" fill="#fff"/><ellipse cx="50" cy="60" rx="34" ry="26" fill="url(#htM)"/><path d="M30 52q10-8 22-6" fill="none"/></g>`},
+ bowl:{n:'食物',s:`<path d="M34 30q-4-8 2-14M54 26q-4-8 2-14M74 30q-4-8 2-14" fill="none"/><ellipse cx="60" cy="58" rx="36" ry="12" fill="url(#htL)"/><path d="M78 46L106 16M86 50L112 24" fill="none"/><path d="M16 60h88q-4 36-44 36T16 60z" fill="url(#htM)"/><rect x="44" y="92" width="32" height="8" rx="2" fill="#111"/>`},
+ chips:{n:'零食',s:`<path d="M32 20l6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 4 80-6-4-6 4-6-4-6 4-6-4-6 4-6-4-6 4-6-4z" fill="url(#htL)"/><ellipse cx="58" cy="62" rx="17" ry="21" fill="url(#htD)"/><path d="M96 70q8-4 12 4-6 6-12-4zM12 82q8-6 12 2-6 6-12-2z" fill="url(#htM)"/>`},
+ cola:{n:'饮料',s:`<path d="M52 14h16v12c12 8 14 18 14 28v46c0 6-4 10-10 10H48c-6 0-10-4-10-10V54c0-10 2-20 14-28z" fill="url(#htD)"/><rect x="50" y="8" width="20" height="8" rx="2" fill="#111"/><path d="M38 62h44v22H38z" fill="#fff"/><path d="M42 77q8-10 18-2t20-4" fill="none"/><circle cx="96" cy="30" r="4" fill="#fff"/><circle cx="104" cy="46" r="3" fill="#fff"/><circle cx="92" cy="54" r="2.5" fill="#fff"/>`},
+ milk:{n:'奶蛋',s:`<path d="M34 44L54 22l20 22v60H34z" fill="url(#htL)"/><path d="M54 22l16-10 20 22-16 10z" fill="url(#htM)"/><path d="M74 44l16-10v58l-16 12z" fill="url(#htM)"/><path d="M54 58c-6 8-8 12-8 16a8 8 0 0016 0c0-4-2-8-8-16z" fill="#111"/>`},
+ phone:{n:'电子',s:`<rect x="36" y="14" width="50" height="92" rx="10" fill="#111"/><rect x="41" y="24" width="40" height="70" rx="3" fill="url(#htL)"/><polyline points="45,80 54,70 62,76 76,52" fill="none"/><circle cx="76" cy="52" r="3" fill="#111"/><rect x="54" y="18" width="14" height="3" rx="1.5" fill="#fff"/>`},
+ soap:{n:'日用品',s:`<rect x="48" y="14" width="30" height="8" rx="2" fill="#111"/><rect x="76" y="14" width="16" height="5" rx="2" fill="#111"/><rect x="56" y="22" width="14" height="16" fill="#111"/><rect x="38" y="38" width="50" height="66" rx="12" fill="url(#htL)"/><rect x="46" y="58" width="34" height="26" rx="4" fill="#fff"/><circle cx="24" cy="44" r="8" fill="#fff"/><circle cx="16" cy="62" r="5" fill="#fff"/><circle cx="102" cy="78" r="7" fill="#fff"/>`},
+ shirt:{n:'衣服',s:`<path d="M42 20L26 28 12 48l16 10 6-6v50h52V52l6 6 16-10-14-20-16-8q-18 14-36 0z" fill="url(#htM)"/><path d="M42 20q18 14 36 0" fill="none"/><rect x="66" y="56" width="14" height="14" fill="#fff"/>`}
+};
+const ART_KEYS=Object.keys(ART);
+const DOODLE=`<g stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M10 14l9 9M19 14l-9 9M14.5 11v15M7 18.5h15"/><path d="M88 108q4-6 8 0t8 0t8 0"/></g><circle cx="108" cy="18" r="3" fill="#111"/>`;
+function art(key,accent,mini){const a=ART[key]||ART.bag;
+  return `<svg class="art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="54" r="38" fill="${accent||'#F6C343'}"/>${mini?'':`<rect x="10" y="78" width="24" height="24" rx="3" fill="#111" opacity=".9" transform="rotate(-14 22 90)"/>`}<g class="ol" stroke-linejoin="round">${a.s}</g><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${a.s}</g>${mini?'':DOODLE}</svg>`}
+const GUESS=[[/水果|苹果|香蕉|橙|桔|莓|葡萄|梨|桃|瓜|fruit/i,'apple'],[/蔬菜|菜|萝卜|番茄|西红柿|土豆|葱|veg/i,'carrot'],[/肉|鸡|牛|猪|羊|鱼|虾|海鲜|meat/i,'meat'],[/电子|数码|手机|电脑|耳机|电器|电/i,'phone'],[/零食|薯片|糖|饼干|巧克力|snack/i,'chips'],[/饮料|可乐|水|酒|咖啡|茶|汁|drink/i,'cola'],[/奶|乳|蛋|milk/i,'milk'],[/食物|食品|粮|米|面|主食|熟食|food/i,'bowl'],[/日用|清洁|洗|纸|卫生|洗护|家居/i,'soap'],[/衣|服|鞋|裤|帽|袜/i,'shirt'],[/购物|超市|商场/i,'cart']];
+const guessArt=name=>{for(const [re,k] of GUESS)if(re.test(name))return k;return 'bag'};
+const hashColor=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return PALETTE[h%(PALETTE.length-1)]};
+const tagArt=t=>t.art||guessArt(t.name);
+const tagColor=t=>t.color||hashColor(t.name);
+const ICON={
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+ cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+ tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
+ set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+ search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+};
 
 /* ===== 本地数据库 ===== */
 const DB={db:null,
@@ -228,49 +313,66 @@ function filtered(){
   return list}
 
 function renderHome(){
-  const app=$('#app');
+  const app=$('#app');const hits=S.products.filter(hitTarget).length;
+  const h=new Date().getHours(),hi=h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
   app.innerHTML=`
-  <div class="top"><div class="logo">${MASCOT}电子胖胖</div><button class="icon-btn" id="setBtn" aria-label="设置">⚙︎</button></div>
-  <div class="search"><span>🔍</span><input id="q" type="search" placeholder="搜品牌或商品，如：橡胶、苹果" value="${esc(S.q)}" autocomplete="off"><button class="x" id="qx" style="${S.q?'':'display:none'}">✕</button></div>
-  <div id="alertBox"></div>
-  <div class="tags" id="tagbar"></div>
-  <div class="bar"><span id="count"></span><button class="sort" id="sortBtn">${SORT_LABEL[S.sort]}</button></div>
-  <div class="list" id="list"></div>
-  <button class="fab" id="fab">📷 拍照记一笔</button>`;
+  <div class="hello">${hi} 👋</div>
+  <div class="top"><h1 class="title">今天逛点啥？</h1><div class="pill">🛒 ${S.products.length}</div></div>
+  <div class="hero">
+    <div class="hero-txt"><h2>${hits?'降价啦！':'价格探测器'}</h2>
+      <p>${hits?`有 ${hits} 件商品降到了你的目标价`:S.products.length?`已记录 ${S.products.length} 件商品、${S.records.length} 次价格`:'拍下商品和价签，胖胖帮你记住每一次价格'}</p>
+      <button class="pillbtn" id="heroBtn">${hits?'去看看':'拍照记一笔'}</button></div>
+    <div class="hero-art">${art('cart','#F6C343')}</div></div>
+  <div class="search">${ICON.search}<input id="q" type="search" placeholder="搜品牌或商品，如：橡胶、苹果" value="${esc(S.q)}" autocomplete="off"><button class="x" id="qx" style="${S.q?'':'display:none'}">✕</button></div>
+  <div class="sech"><h3>分类</h3><button class="see" id="tagMgr">管理 ›</button></div>
+  <div class="cats" id="cats"></div>
+  <div class="sech"><h3 id="listTitle">商品</h3><button class="sort" id="sortBtn">${SORT_LABEL[S.sort]}</button></div>
+  <div class="count" id="count"></div>
+  <div class="list" id="list"></div>`;
   renderTagBar();renderList();
   const q=$('#q');q.oninput=()=>{S.q=q.value;$('#qx').style.display=S.q?'':'none';renderList()};
   $('#qx').onclick=()=>{S.q='';q.value='';$('#qx').style.display='none';renderList()};
   $('#sortBtn').onclick=()=>{S.sort={recent:'asc',asc:'desc',desc:'recent'}[S.sort];LS.set('pp_sort',S.sort);$('#sortBtn').textContent=SORT_LABEL[S.sort];renderList()};
-  $('#fab').onclick=()=>openAdd();
-  $('#setBtn').onclick=openSettings;
+  $('#heroBtn').onclick=()=>{if(hits){S.tag='alert';renderTagBar();renderList();$('#listTitle').scrollIntoView({behavior:'smooth'})}else openAdd()};
+  $('#tagMgr').onclick=openTagManager;
 }
 function renderTagBar(){
-  const bar=$('#tagbar');if(!bar)return;
+  const box=$('#cats');if(!box)return;
   if(S.tag!=='all'&&S.tag!=='alert'&&!S.tags.some(t=>t.id===S.tag))S.tag='all';
-  const hits=S.products.filter(hitTarget).length,ab=$('#alertBox');
-  if(ab){ab.innerHTML=hits&&S.tag!=='alert'?`<button class="alertbar" id="abBtn">🔔 有 ${hits} 件商品已降到你的目标价，点我查看 ›</button>`:'';
-    const bb=$('#abBtn');if(bb)bb.onclick=()=>{S.tag='alert';renderTagBar();renderList()}}
-  bar.innerHTML=`<button class="chip ${S.tag==='all'?'on':''}" data-t="all">全部</button>`+
-    (hits||S.tag==='alert'?`<button class="chip ${S.tag==='alert'?'on':''}" data-t="alert">🔔 降价提醒 ${hits}</button>`:'')+
-    S.tags.map(t=>`<button class="chip ${S.tag===t.id?'on':''}" data-t="${t.id}">${esc(t.name)}</button>`).join('')+
-    `<button class="chip ghost" id="tagMgr">🏷 管理标签</button>`;
-  bar.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.tag=b.dataset.t;renderTagBar();renderList()});
-  $('#tagMgr').onclick=openTagManager}
+  const hits=S.products.filter(hitTarget).length;
+  const cnt=id=>S.products.filter(p=>(p.tags||[]).includes(id)).length;
+  const card=(id,name,sub,color,key)=>`<button class="cat ${S.tag===id?'on':''}" data-t="${id}" style="background:${color};color:${inkOn(color)}">${art(key,accentFor(color),true)}<b>${esc(name)}</b><small>${sub}</small></button>`;
+  box.innerHTML=card('all','全部',`${S.products.length} 件`,'#2F2F2F','bag')+
+    (hits||S.tag==='alert'?card('alert','降价提醒',`${hits} 件到价`,'#E8553D','cart'):'')+
+    S.tags.map(t=>card(t.id,t.name,`${cnt(t.id)} 件`,tagColor(t),tagArt(t))).join('')+
+    `<button class="cat add" id="catAdd"><span>＋</span><b>新建分类</b></button>`;
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.tag=(S.tag===t&&t!=='all')?'all':t;renderTagBar();renderList()});
+  $('#catAdd').onclick=async()=>{const t=await createTag();if(t)openStylePicker(t).then(()=>{renderTagBar();renderList()})};
+  const on=box.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
+}
 function renderList(){
   const list=filtered(),box=$('#list');
-  const scope=S.tag==='all'?'':S.tag==='alert'?'已到目标价的商品里':`「${esc(tagName(S.tag))}」里`;
-  $('#count').innerHTML=S.q.trim()?`${scope}搜「${esc(S.q.trim())}」找到 ${list.length} 件`:`${scope}共 ${list.length} 件商品`;
-  if(!S.products.length){box.innerHTML=`<div class="empty">${MASCOT}<br>胖胖还饿着呢～<br>点下面的「拍照记一笔」，拍下商品和价签就能开始记录</div>`;return}
-  if(!list.length){box.innerHTML=`<div class="empty">没有找到相关商品<br>换个关键词试试</div>`;return}
+  const scopeName=S.tag==='all'?'商品':S.tag==='alert'?'降价提醒':tagName(S.tag);
+  $('#listTitle').textContent=scopeName;
+  $('#count').innerHTML=S.q.trim()?`搜「${esc(S.q.trim())}」找到 ${list.length} 件`:`共 ${list.length} 件`;
+  if(!S.products.length){box.innerHTML=`<div class="empty">${art('bag','#F6C343')}<br>胖胖还饿着呢～<br>点下面的相机，拍下商品和价签就能开始记录</div>`;return}
+  if(!list.length){box.innerHTML=`<div class="empty">没有找到相关商品<br>换个关键词或分类试试</div>`;return}
   box.innerHTML=list.map(({p,rs,last})=>{
     const prev=rs.length>1?+rs[rs.length-2].price:null;
-    const tg=tagNames(p);
-    return `<button class="card" data-id="${p.id}"><div class="info">
+    const t=S.tags.find(x=>(p.tags||[]).includes(x.id));
+    const color=t?tagColor(t):'#D9D0C1',key=t?tagArt(t):'bag';
+    return `<button class="card" data-id="${p.id}"><div class="pic" style="background:${color}">${art(key,accentFor(color),true)}</div><div class="info">
       ${p.brand?`<div class="brandname">${esc(p.brand)}</div>`:''}
-      <div class="pname">${esc(p.name)}${p.spec?` <span style="font-weight:500;color:var(--muted);font-size:14px">${esc(p.spec)}</span>`:''}</div>
-      <div class="meta">${last?`${last.date} · ${last.store?esc(last.store):'未填店铺'} · ${rs.length} 次记录`:'暂无价格记录'}${tg.length?' · 🏷 '+esc(tg.join('、')):''}</div>
-    </div><div class="right">${last?`<div class="price">${money(+last.price)}</div>${deltaHTML(+last.price,prev)}${hitTarget(p)?'<br><span class="badge">🔔 到目标价</span>':''}${sparkline(rs.slice(-10))}`:'<div class="meta">—</div>'}</div></button>`}).join('');
+      <div class="pname">${esc(p.name)}${p.spec?` <span style="font-weight:500;color:var(--muted);font-size:13px">${esc(p.spec)}</span>`:''}</div>
+      <div class="meta">${last?`${last.date} · ${last.store?esc(last.store):'未填店铺'} · ${rs.length} 次`:'暂无价格记录'}</div>
+    </div><div class="right">${last?`<div class="price">${money(+last.price)}</div>${deltaHTML(+last.price,prev)}${hitTarget(p)?'<br><span class="badge">🔔 到目标价</span>':''}`:'<div class="meta">—</div>'}</div></button>`}).join('');
   box.querySelectorAll('.card').forEach(c=>c.onclick=()=>{location.hash='#/p/'+c.dataset.id})}
+function setNav(pid){
+  let n=$('#nav');if(!n){n=document.createElement('nav');n.className='nav';n.id='nav';document.body.appendChild(n)}
+  n.innerHTML=`<button class="${pid?'':'on'}" id="nHome" aria-label="首页">${ICON.home}${pid?'':'首页'}</button><button class="cam" id="nCam" aria-label="拍照记一笔">${ICON.cam}</button><button id="nTag" aria-label="分类">${ICON.tag}</button><button id="nSet" aria-label="设置">${ICON.set}</button>`;
+  $('#nHome').onclick=()=>{if(pid)location.hash='';else window.scrollTo({top:0,behavior:'smooth'})};
+  $('#nCam').onclick=()=>openAdd(pid||undefined);
+  $('#nTag').onclick=openTagManager;$('#nSet').onclick=openSettings}
 
 /* ===== 详情页 ===== */
 function renderDetail(id){
@@ -330,15 +432,17 @@ function editRecord(rid){
     await DB.del('records',r.id);if(r.photoId)await DB.del('photos',r.photoId);S.records=S.records.filter(x=>x.id!==r.id);render();toast('已删除')};
 }
 
-/* ===== 标签选择（表单内） ===== */
+/* ===== 分类选择（表单内） ===== */
 function tagPicker(el,selected){
-  const draw=()=>{el.innerHTML=S.tags.map(t=>`<button type="button" class="chip ${selected.has(t.id)?'on':''}" data-id="${t.id}">${esc(t.name)}</button>`).join('')+`<button type="button" class="chip ghost" data-new>＋ 新标签</button>`;
+  const draw=()=>{el.innerHTML=S.tags.map(t=>`<button type="button" class="chip ${selected.has(t.id)?'on':''}" data-id="${t.id}" style="--c:${tagColor(t)}"><i></i>${esc(t.name)}</button>`).join('')+`<button type="button" class="chip ghost" data-new>＋ 新分类</button>`;
     el.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{selected.has(b.dataset.id)?selected.delete(b.dataset.id):selected.add(b.dataset.id);draw()});
     el.querySelector('[data-new]').onclick=async()=>{const t=await createTag();if(t){selected.add(t.id);draw()}}};
   draw();return draw}
-async function createTag(){const v=await dlg({title:'新建标签',input:true,placeholder:'例如：水果、日用品、零食'});if(!v)return null;
-  const ex=S.tags.find(t=>norm(t.name)===norm(v));if(ex){toast('这个标签已经有了');return ex}
-  const t={id:uid(),name:v,createdAt:Date.now()};S.tags.push(t);await DB.put('tags',t);return t}
+function newTag(name){return {id:uid(),name,art:guessArt(name),color:PALETTE[S.tags.length%(PALETTE.length-1)],createdAt:Date.now()}}
+async function addTag(name){const ex=S.tags.find(t=>norm(t.name)===norm(name));if(ex){toast('这个分类已经有了');return null}
+  const t=newTag(name);S.tags.push(t);await DB.put('tags',t);return t}
+async function createTag(){const v=await dlg({title:'新建分类',input:true,placeholder:'例如：水果、日用品、零食'});if(!v)return null;
+  const ex=S.tags.find(t=>norm(t.name)===norm(v));if(ex){toast('这个分类已经有了');return ex}return addTag(v)}
 
 /* ===== 记一笔 ===== */
 let F=null;
@@ -356,7 +460,7 @@ function openAdd(prefillId){
     <div class="field"><label>价格 *（${esc(settings.cur)}）</label><input id="fP" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div></div>
    <div class="row2"><div class="field"><label>店铺</label><input id="fS" placeholder="认不出可以先空着"></div>
     <div class="field"><label>日期</label><input id="fD" type="date" value="${today()}"></div></div>
-   <div class="field"><label>标签</label><div class="tags" id="fT" style="flex-wrap:wrap;padding-top:0"></div></div>
+   <div class="field"><label>分类</label><div class="tags" id="fT" style="flex-wrap:wrap;padding-top:0"></div></div>
    <div class="actions"><button class="btn" id="fSave">保存</button></div>`);
   const fB=m.querySelector('#fB'),fN=m.querySelector('#fN'),fSp=m.querySelector('#fSp');
   if(pre){fB.value=pre.brand||'';fN.value=pre.name;fSp.value=pre.spec||'';const lr=recsOf(pre.id).pop();if(lr&&lr.store)m.querySelector('#fS').value=lr.store}
@@ -436,34 +540,50 @@ function editProduct(id){
   const m=openSheet(`<h2>编辑商品</h2>
    <div class="row2"><div class="field"><label>品牌</label><input id="eB" value="${esc(p.brand||'')}"></div><div class="field"><label>商品名称</label><input id="eN" value="${esc(p.name)}"></div></div>
    <div class="field"><label>规格</label><input id="eS" value="${esc(p.spec||'')}"></div>
-   <div class="field"><label>标签</label><div class="tags" id="eT" style="flex-wrap:wrap;padding-top:0"></div></div>
+   <div class="field"><label>分类</label><div class="tags" id="eT" style="flex-wrap:wrap;padding-top:0"></div></div>
    <div class="actions"><button class="btn sec" id="eNo">取消</button><button class="btn" id="eOk">保存</button></div>`);
   tagPicker(m.querySelector('#eT'),sel);
   m.querySelector('#eNo').onclick=()=>closeSheet(m);
   m.querySelector('#eOk').onclick=async()=>{const n=m.querySelector('#eN').value.trim();if(!n){toast('名称不能为空');return}
     p.brand=m.querySelector('#eB').value.trim();p.name=n;p.spec=m.querySelector('#eS').value.trim();p.tags=[...sel];await DB.put('products',p);closeSheet(m);render();toast('已保存')}}
 
-/* ===== 标签管理 ===== */
+/* ===== 分类管理 ===== */
+function refreshHome(){if($('#cats')){renderTagBar();renderList()}}
 function openTagManager(){
-  const m=openSheet(`<h2>管理标签 <button class="icon-btn" id="tmX" style="width:34px;height:34px">✕</button></h2>
-   <div class="addrow"><input id="tmIn" placeholder="新标签名，如：水果"><button id="tmAdd">新建</button></div>
-   <p class="note">删除标签只会删掉这个标签，商品和价格记录都会保留。</p><div id="tmList" class="panel"></div>`);
+  const m=openSheet(`<h2>管理分类 <button class="icon-btn sm" id="tmX">✕</button></h2>
+   <div class="addrow"><input id="tmIn" placeholder="新分类名，如：水果"><button id="tmAdd">新建</button></div>
+   <p class="note">点左边的插图可以换图和底色。删除分类只会删掉这个分类，商品和价格记录都会保留。</p><div id="tmList" class="panel"></div>`);
   const draw=()=>{const box=m.querySelector('#tmList');
-    if(!S.tags.length){box.innerHTML='<div class="note" style="text-align:center;margin:10px">还没有标签</div>';return}
-    box.innerHTML=S.tags.map(t=>{const c=S.products.filter(p=>(p.tags||[]).includes(t.id)).length;
-      return `<div class="tagrow"><span>${esc(t.name)}</span><small>${c} 件</small><button class="linkbtn" data-rn="${t.id}">改名</button><button class="linkbtn" data-del="${t.id}" style="color:var(--up)">删除</button></div>`}).join('');
-    box.querySelectorAll('[data-rn]').forEach(b=>b.onclick=async()=>{const t=S.tags.find(x=>x.id===b.dataset.rn);const v=await dlg({title:'修改标签名',input:true,value:t.name});
-      if(!v)return;t.name=v;await DB.put('tags',t);draw();renderTagBar();if($('#list'))renderList()});
+    if(!S.tags.length){box.innerHTML='<div class="note" style="text-align:center;margin:10px">还没有分类</div>';return}
+    box.innerHTML=S.tags.map(t=>{const c=S.products.filter(p=>(p.tags||[]).includes(t.id)).length,col=tagColor(t);
+      return `<div class="tagrow"><button class="swatch" data-st="${t.id}" style="background:${col}" aria-label="换插图">${art(tagArt(t),accentFor(col),true)}</button><span>${esc(t.name)}</span><small>${c} 件</small><button class="linkbtn" data-rn="${t.id}">改名</button><button class="linkbtn danger" data-del="${t.id}">删除</button></div>`}).join('');
+    box.querySelectorAll('[data-st]').forEach(b=>b.onclick=async()=>{if(await openStylePicker(S.tags.find(x=>x.id===b.dataset.st))){draw();refreshHome()}});
+    box.querySelectorAll('[data-rn]').forEach(b=>b.onclick=async()=>{const t=S.tags.find(x=>x.id===b.dataset.rn);const v=await dlg({title:'修改分类名',input:true,value:t.name});
+      if(!v)return;t.name=v;await DB.put('tags',t);draw();refreshHome()});
     box.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{const t=S.tags.find(x=>x.id===b.dataset.del);
-      if(!await dlg({title:`删除标签「${t.name}」？`,msg:'商品和价格记录不会受影响。',ok:'删除',danger:true}))return;
+      if(!await dlg({title:`删除分类「${t.name}」？`,msg:'商品和价格记录不会受影响。',ok:'删除',danger:true}))return;
       S.tags=S.tags.filter(x=>x.id!==t.id);await DB.del('tags',t.id);
       for(const p of S.products)if((p.tags||[]).includes(t.id)){p.tags=p.tags.filter(x=>x!==t.id);await DB.put('products',p)}
-      draw();renderTagBar();if($('#list'))renderList()})};
+      draw();refreshHome()})};
   const add=async()=>{const inp=m.querySelector('#tmIn'),v=inp.value.trim();if(!v)return;
-    if(S.tags.some(t=>norm(t.name)===norm(v))){toast('这个标签已经有了');return}
-    const t={id:uid(),name:v,createdAt:Date.now()};S.tags.push(t);await DB.put('tags',t);inp.value='';draw();renderTagBar()};
+    if(await addTag(v)){inp.value='';draw();refreshHome()}};
   m.querySelector('#tmAdd').onclick=add;m.querySelector('#tmIn').onkeydown=e=>{if(e.key==='Enter')add()};
   m.querySelector('#tmX').onclick=()=>closeSheet(m);draw()}
+function openStylePicker(t){return new Promise(res=>{
+  let a=tagArt(t),c=tagColor(t);
+  const m=openSheet(`<h2>「${esc(t.name)}」的样式 <button class="icon-btn sm" id="spX">✕</button></h2><div class="preview" id="spv"></div>
+   <div class="lbl2">插图</div><div class="artgrid" id="sa"></div><div class="lbl2">底色</div><div class="colors" id="sc"></div>
+   <div class="actions"><button class="btn sec" id="spNo">取消</button><button class="btn" id="spOk">保存</button></div>`);
+  const draw=()=>{
+    m.querySelector('#spv').innerHTML=`<div class="cat" style="background:${c};color:${inkOn(c)};pointer-events:none">${art(a,accentFor(c),true)}<b>${esc(t.name)}</b><small>预览</small></div>`;
+    m.querySelector('#sa').innerHTML=ART_KEYS.map(k=>`<button data-a="${k}" class="${k===a?'on':''}" style="background:${c}" aria-label="${ART[k].n}">${art(k,accentFor(c),true)}</button>`).join('');
+    m.querySelector('#sc').innerHTML=PALETTE.map(x=>`<button data-c="${x}" class="${x===c?'on':''}" style="background:${x}"></button>`).join('');
+    m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{a=b.dataset.a;draw()});
+    m.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{c=b.dataset.c;draw()})};
+  draw();
+  const no=()=>{closeSheet(m);res(false)};
+  m.querySelector('#spX').onclick=no;m.querySelector('#spNo').onclick=no;
+  m.querySelector('#spOk').onclick=async()=>{t.art=a;t.color=c;await DB.put('tags',t);closeSheet(m);res(true)}})}
 
 /* ===== 设置 ===== */
 function openSettings(){
@@ -494,10 +614,12 @@ async function importData(file,m){if(!file)return;try{const d=JSON.parse(await f
   await loadAll();closeSheet(m);render();toast('导入完成')}catch(e){toast('这不是电子胖胖的备份文件')}}
 
 /* ===== 路由与启动 ===== */
-function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt)renderDetail(mt[1]);else renderHome();}
+function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt)renderDetail(mt[1]);else renderHome();setNav(mt&&mt[1]);}
 async function loadAll(){S.products=await DB.all('products');S.records=await DB.all('records');S.tags=(await DB.all('tags')).sort((a,b)=>a.createdAt-b.createdAt)}
 window.addEventListener('hashchange',()=>{$('#layer').innerHTML='';render();window.scrollTo(0,0)});
-(async()=>{const ok=await DB.open();if(ok)await loadAll();else toast('浏览器不支持本地存储，记录可能无法保存');render()})();
+(async()=>{const ok=await DB.open();
+  if(ok){await loadAll();if(!LS.get('pp_seeded',false)&&!S.tags.length){for(const n of ['水果','蔬菜','肉类','食物','电子','饮料','零食','日用品'])await addTag(n)}LS.set('pp_seeded',true)}
+  else toast('浏览器不支持本地存储，记录可能无法保存');render()})();
 </script>
 </body>
 </html>
