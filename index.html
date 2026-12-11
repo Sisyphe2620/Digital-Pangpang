@@ -162,6 +162,42 @@ input,select{font:inherit;font-size:16px;color:var(--ink)}
 .viewer{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:40;display:flex;align-items:center;justify-content:center}
 .viewer img{max-width:100%;max-height:100%}
 .toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 16px);transform:translateX(-50%);background:#141414;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:50;animation:fade .2s;white-space:nowrap}
+.seg{display:flex;background:#fff;border-radius:999px;padding:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;border-radius:999px;padding:9px;font-weight:700;font-size:15px}
+.seg button.on{background:#141414;color:#fff}
+.hero.spend{min-height:0;padding:14px 16px 12px}
+.pnav{display:flex;align-items:center;justify-content:space-between}
+.pnav button{border:0;background:rgba(255,255,255,.22);color:#fff;width:34px;height:34px;border-radius:50%;font-size:18px}
+.pnav button:disabled{opacity:.3}
+.pnav b{font-size:15px}
+.big{font-family:Anton,Impact,"PingFang SC",sans-serif;font-weight:900;font-synthesis:none;font-size:46px;text-align:center;margin:8px 0 2px}
+.hero.spend p{text-align:center;margin:0 0 10px;font-size:13px;min-height:18px}
+.bars{display:flex;align-items:flex-end;gap:6px;height:104px}
+.bars button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%;padding:0;color:#fff;min-width:0}
+.bars i{display:block;width:100%;max-width:30px;border-radius:6px 6px 3px 3px;background:rgba(255,255,255,.35)}
+.bars button.on i{background:var(--y)}
+.bars em{font-style:normal;font-size:9px;opacity:.8}
+.bars span{font-size:10px;opacity:.85;white-space:nowrap}
+.bars button.on span{opacity:1;font-weight:800}
+.crow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.cm{flex:1;min-width:0}
+.cn{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}
+.cn span{font-family:Anton,Impact,sans-serif;font-size:17px}
+.cbar{height:8px;background:var(--bg);border-radius:4px;margin:6px 0 3px;overflow:hidden}
+.cbar i{display:block;height:100%;border-radius:4px}
+.crow small{font-size:11px;color:var(--muted)}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.sw{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;cursor:pointer}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw span{width:44px;height:26px;border-radius:13px;background:#D9D0C1;position:relative;transition:.2s;flex:none}
+.sw span::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.sw input:checked+span{background:var(--down)}
+.sw input:checked+span::after{left:21px}
+.qty{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}
+.qty button{border:0;background:var(--bg);width:30px;height:30px;border-radius:50%;font-size:16px;font-weight:700}
+.qty input{width:52px;text-align:center;border:0;background:var(--bg);border-radius:10px;padding:6px 4px}
+.bt{display:inline-block;background:var(--down);color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:700;margin-right:4px}
 </style>
 </head>
 <body>
@@ -218,6 +254,7 @@ const ICON={
  cam:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
  tag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>',
  set:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 20V11M12 20V4M19 20v-6"/></svg>',
  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 };
 
@@ -367,12 +404,62 @@ function renderList(){
       <div class="meta">${last?`${last.date} · ${last.store?esc(last.store):'未填店铺'} · ${rs.length} 次`:'暂无价格记录'}</div>
     </div><div class="right">${last?`<div class="price">${money(+last.price)}</div>${deltaHTML(+last.price,prev)}${hitTarget(p)?'<br><span class="badge">🔔 到目标价</span>':''}`:'<div class="meta">—</div>'}</div></button>`}).join('');
   box.querySelectorAll('.card').forEach(c=>c.onclick=()=>{location.hash='#/p/'+c.dataset.id})}
-function setNav(pid){
+function setNav(view,pid){
   let n=$('#nav');if(!n){n=document.createElement('nav');n.className='nav';n.id='nav';document.body.appendChild(n)}
-  n.innerHTML=`<button class="${pid?'':'on'}" id="nHome" aria-label="首页">${ICON.home}${pid?'':'首页'}</button><button class="cam" id="nCam" aria-label="拍照记一笔">${ICON.cam}</button><button id="nTag" aria-label="分类">${ICON.tag}</button><button id="nSet" aria-label="设置">${ICON.set}</button>`;
-  $('#nHome').onclick=()=>{if(pid)location.hash='';else window.scrollTo({top:0,behavior:'smooth'})};
+  const b=(id,icon,label,on,cls='')=>`<button class="${on?'on':''} ${cls}" id="${id}" aria-label="${label}">${icon}${on?label:''}</button>`;
+  n.innerHTML=b('nHome',ICON.home,'首页',view==='home')+b('nSpend',ICON.chart,'支出',view==='spend')+b('nCam',ICON.cam,'记一笔',false,'cam')+b('nTag',ICON.tag,'分类',false)+b('nSet',ICON.set,'设置',false);
+  $('#nHome').onclick=()=>{if(view==='home')window.scrollTo({top:0,behavior:'smooth'});else location.hash=''};
+  $('#nSpend').onclick=()=>{if(view==='spend')window.scrollTo({top:0,behavior:'smooth'});else location.hash='#/spend'};
   $('#nCam').onclick=()=>openAdd(pid||undefined);
   $('#nTag').onclick=openTagManager;$('#nSet').onclick=openSettings}
+
+/* ===== 支出 ===== */
+const SP={mode:LS.get('pp_spmode','month'),off:0};
+const pad2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());
+const fmtQ=q=>{q=+q||1;return Number.isInteger(q)?q:+q.toFixed(2)};
+function periodRange(mode,off){const n=new Date();n.setHours(12,0,0,0);let s,e,label,short;
+  if(mode==='day'){s=new Date(n);s.setDate(s.getDate()+off);e=new Date(s);label=off===0?'今天':off===-1?'昨天':`${s.getMonth()+1}月${s.getDate()}日`;short=`${s.getMonth()+1}/${s.getDate()}`}
+  else if(mode==='week'){s=new Date(n);s.setDate(s.getDate()-(s.getDay()+6)%7+off*7);e=new Date(s);e.setDate(e.getDate()+6);label=off===0?'本周':off===-1?'上周':`${s.getMonth()+1}/${s.getDate()} – ${e.getMonth()+1}/${e.getDate()}`;short=`${s.getMonth()+1}/${s.getDate()}`}
+  else{s=new Date(n.getFullYear(),n.getMonth()+off,1,12);e=new Date(s.getFullYear(),s.getMonth()+1,0,12);label=off===0?'本月':`${s.getFullYear()}年${s.getMonth()+1}月`;short=`${s.getMonth()+1}月`}
+  return {from:ymd(s),to:ymd(e),label,short}}
+const spendOf=r=>(+r.price||0)*(+r.qty||1);
+const buys=(from,to)=>S.records.filter(r=>r.bought&&r.date>=from&&r.date<=to);
+const sumSpend=a=>a.reduce((x,r)=>x+spendOf(r),0);
+function buyHTML(x,r){const on=!!(r&&r.bought),q=r&&r.qty?r.qty:1;
+  return `<div class="buy"><label class="sw"><input type="checkbox" id="${x}Buy" ${on?'checked':''}><span></span>我买了</label><div class="qty" id="${x}QtyBox" style="${on?'':'visibility:hidden'}">数量<button type="button" data-q="-1">−</button><input id="${x}Qty" type="number" inputmode="decimal" value="${q}" min="0" step="any"><button type="button" data-q="1">＋</button></div></div>`}
+function wireBuy(m,x){const cb=m.querySelector('#'+x+'Buy'),box=m.querySelector('#'+x+'QtyBox'),inp=m.querySelector('#'+x+'Qty');
+  cb.onchange=()=>{box.style.visibility=cb.checked?'':'hidden'};
+  box.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{inp.value=Math.max(1,(parseFloat(inp.value)||1)+ +b.dataset.q)})}
+const buyVal=(m,x)=>({bought:m.querySelector('#'+x+'Buy').checked,qty:Math.max(0.01,parseFloat(m.querySelector('#'+x+'Qty').value)||1)});
+function renderSpend(){
+  const app=$('#app'),{mode,off}=SP,cur=periodRange(mode,off),prev=periodRange(mode,off-1);
+  const list=buys(cur.from,cur.to).sort((a,b)=>a.date===b.date?b.createdAt-a.createdAt:(a.date<b.date?1:-1));
+  const total=sumSpend(list),pt=sumSpend(buys(prev.from,prev.to));
+  const N=mode==='day'?7:mode==='week'?8:6,bars=[];
+  for(let i=N-1;i>=0;i--){const p=periodRange(mode,off-i);bars.push({o:off-i,v:sumSpend(buys(p.from,p.to)),s:p.short})}
+  const mx=Math.max(...bars.map(b=>b.v),1);
+  const cats={};for(const r of list){const p=S.products.find(x=>x.id===r.productId);const t=p&&S.tags.find(x=>(p.tags||[]).includes(x.id));const k=t?t.id:'_';(cats[k]=cats[k]||{t,v:0,n:0});cats[k].v+=spendOf(r);cats[k].n++}
+  const cl=Object.values(cats).sort((a,b)=>b.v-a.v);
+  const pn={day:'前一天',week:'上周',month:'上个月'}[mode];
+  let cmp='';if(pt>0){const d=total-pt,pc=Math.abs(d/pt*100).toFixed(0);cmp=d>0.005?`比${pn}多花 ${money(d)}（${pc}%）`:d<-0.005?`比${pn}少花 ${money(-d)}（${pc}%）`:`和${pn}持平`}
+  else if(!total)cmp='这段时间还没有买东西的记录';
+  app.innerHTML=`
+  <div class="top"><h1 class="title">支出</h1><div class="pill">🛍 ${list.length} 笔</div></div>
+  <div class="seg">${['day','week','month'].map(k=>`<button data-m="${k}" class="${mode===k?'on':''}">按${{day:'日',week:'周',month:'月'}[k]}</button>`).join('')}</div>
+  <div class="hero spend"><div class="pnav"><button id="pPrev" aria-label="上一期">‹</button><b>${cur.label}</b><button id="pNext" aria-label="下一期" ${off>=0?'disabled':''}>›</button></div>
+    <div class="big">${money(total)}</div><p>${cmp}</p>
+    <div class="bars">${bars.map(b=>`<button data-o="${b.o}" class="${b.o===off?'on':''}"><em>${b.v?Math.round(b.v):''}</em><i style="height:${Math.max(3,b.v/mx*56)}px"></i><span>${b.s}</span></button>`).join('')}</div></div>
+  <div class="sech"><h3>按分类</h3></div>
+  <div class="panel">${cl.length?cl.map(c=>{const col=c.t?tagColor(c.t):'#D9D0C1',pc=total?c.v/total*100:0;return `<div class="crow"><div class="pic" style="background:${col}">${art(c.t?tagArt(c.t):'bag',accentFor(col),true)}</div><div class="cm"><div class="cn"><b>${c.t?esc(c.t.name):'未分类'}</b><span>${money(c.v)}</span></div><div class="cbar"><i style="width:${pc.toFixed(1)}%;background:${col}"></i></div><small>${c.n} 笔 · ${pc.toFixed(0)}%</small></div></div>`}).join(''):'<div class="note" style="text-align:center;margin:10px">暂无支出</div>'}</div>
+  <div class="sech"><h3>明细</h3></div>
+  <div class="list">${list.length?list.map(r=>{const p=S.products.find(x=>x.id===r.productId)||{name:'（已删除的商品）'};
+    return `<button class="card" data-id="${p.id||''}"><div class="info"><div class="pname">${esc(fullName(p))}</div><div class="meta">${r.date}${r.store?' · '+esc(r.store):''} · ${money(+r.price)} × ${fmtQ(r.qty)}</div></div><div class="right"><div class="price">${money(spendOf(r))}</div></div></button>`}).join(''):`<div class="empty">记一笔的时候打开「我买了」<br>这里就会算进支出</div>`}</div>`;
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{SP.mode=b.dataset.m;SP.off=0;LS.set('pp_spmode',SP.mode);renderSpend()});
+  $('#pPrev').onclick=()=>{SP.off--;renderSpend()};$('#pNext').onclick=()=>{if(SP.off<0){SP.off++;renderSpend()}};
+  app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{SP.off=+b.dataset.o;renderSpend()});
+  app.querySelectorAll('.card[data-id]').forEach(c=>c.onclick=()=>{if(c.dataset.id)location.hash='#/p/'+c.dataset.id});
+}
 
 /* ===== 详情页 ===== */
 function renderDetail(id){
@@ -399,7 +486,7 @@ function renderDetail(id){
   box.innerHTML=rs.slice().reverse().map((r,i,arr)=>{const prev=arr[i+1]?+arr[i+1].price:null;
     return `<div class="rec">
       ${r.photoId?`<button class="thumb" data-ph="${r.photoId}"><img class="thumb" alt="照片"></button>`:`<div class="thumb" style="display:grid;place-items:center;color:var(--muted)">🧾</div>`}
-      <div class="mid"><div class="d">${r.date}</div><div class="s">${r.store?'🏪 '+esc(r.store):`<button class="linkbtn" data-store="${r.id}">＋ 填写店铺</button>`}</div></div>
+      <div class="mid"><div class="d">${r.date}</div><div class="s">${r.bought?`<span class="bt">🛍 买了 ×${fmtQ(r.qty)}</span>`:''}${r.store?'🏪 '+esc(r.store):`<button class="linkbtn" data-store="${r.id}">＋ 填写店铺</button>`}</div></div>
       <div class="p"><b>${money(+r.price)}</b>${deltaHTML(+r.price,prev)}</div>
       <button class="mini" data-edit="${r.id}" aria-label="修改">⋯</button></div>`}).join('');
   box.querySelectorAll('[data-ph]').forEach(async b=>{const img=b.querySelector('img');const d=await getPhoto(b.dataset.ph);if(d)img.src=d;b.onclick=()=>d&&viewPhoto(d)});
@@ -425,10 +512,11 @@ function editRecord(rid){
    <div class="row2"><div class="field"><label>价格</label><input id="erP" type="number" inputmode="decimal" step="0.01" value="${r.price}"></div>
    <div class="field"><label>日期</label><input id="erD" type="date" value="${r.date}"></div></div>
    <div class="field"><label>店铺</label><input id="erS" value="${esc(r.store||'')}" placeholder="可以先空着"></div>
+   ${buyHTML('er',r)}
    <div class="actions"><button class="btn sec" id="erDel" style="color:var(--up)">删除这条</button><button class="btn" id="erOk">保存</button></div>`);
   m.querySelector('#erOk').onclick=async()=>{const pr=parseFloat(m.querySelector('#erP').value);if(!(pr>=0)){toast('请填写正确的价格');return}
-    r.price=pr;r.date=m.querySelector('#erD').value||r.date;r.store=m.querySelector('#erS').value.trim();await DB.put('records',r);closeSheet(m);render();toast('已保存')};
-  m.querySelector('#erDel').onclick=async()=>{closeSheet(m);if(!await dlg({title:'删除这条记录？',msg:`${r.date} ${money(+r.price)}`,ok:'删除',danger:true}))return;
+    r.price=pr;r.date=m.querySelector('#erD').value||r.date;r.store=m.querySelector('#erS').value.trim();Object.assign(r,buyVal(m,'er'));await DB.put('records',r);closeSheet(m);render();toast('已保存')};
+  wireBuy(m,'er');m.querySelector('#erDel').onclick=async()=>{closeSheet(m);if(!await dlg({title:'删除这条记录？',msg:`${r.date} ${money(+r.price)}`,ok:'删除',danger:true}))return;
     await DB.del('records',r.id);if(r.photoId)await DB.del('photos',r.photoId);S.records=S.records.filter(x=>x.id!==r.id);render();toast('已删除')};
 }
 
@@ -460,6 +548,7 @@ function openAdd(prefillId){
     <div class="field"><label>价格 *（${esc(settings.cur)}）</label><input id="fP" type="number" inputmode="decimal" step="0.01" placeholder="0.00"></div></div>
    <div class="row2"><div class="field"><label>店铺</label><input id="fS" placeholder="认不出可以先空着"></div>
     <div class="field"><label>日期</label><input id="fD" type="date" value="${today()}"></div></div>
+   ${buyHTML('f')}
    <div class="field"><label>分类</label><div class="tags" id="fT" style="flex-wrap:wrap;padding-top:0"></div></div>
    <div class="actions"><button class="btn" id="fSave">保存</button></div>`);
   const fB=m.querySelector('#fB'),fN=m.querySelector('#fN'),fSp=m.querySelector('#fSp');
@@ -471,7 +560,7 @@ function openAdd(prefillId){
   m.querySelector('#addX').onclick=()=>closeSheet(m);
   m.querySelector('#pCam').onclick=()=>pickFile('#fileCam',m);
   m.querySelector('#pLib').onclick=()=>pickFile('#fileLib',m);
-  m.querySelector('#fSave').onclick=()=>saveAdd(m);
+  m.querySelector('#fSave').onclick=()=>saveAdd(m);wireBuy(m,'f');
 }
 function selectProduct(m,p,redrawTags){F.productId=p.id;m.querySelector('#fB').value=p.brand||'';m.querySelector('#fN').value=p.name;m.querySelector('#fSp').value=p.spec||'';
   F.tags.clear();(p.tags||[]).forEach(t=>F.tags.add(t));redrawTags();updateMatch(m,redrawTags)}
@@ -524,7 +613,7 @@ async function saveAdd(m){
   if(!p){p={id:uid(),brand:b,name:n,spec:sp,tags:[],createdAt:Date.now()};S.products.push(p)}
   p.tags=[...F.tags];await DB.put('products',p);
   let photoId=null;if(F.photo){photoId=uid();await DB.put('photos',{id:photoId,data:F.photo});photoCache[photoId]=F.photo}
-  const r={id:uid(),productId:p.id,price:pr,store:m.querySelector('#fS').value.trim(),date:m.querySelector('#fD').value||today(),photoId,createdAt:Date.now()};
+  const r={id:uid(),productId:p.id,price:pr,store:m.querySelector('#fS').value.trim(),date:m.querySelector('#fD').value||today(),photoId,createdAt:Date.now(),...buyVal(m,'f')};
   const before=recsOf(p.id).pop();
   S.records.push(r);await DB.put('records',r);
   closeSheet(m);
@@ -614,7 +703,7 @@ async function importData(file,m){if(!file)return;try{const d=JSON.parse(await f
   await loadAll();closeSheet(m);render();toast('导入完成')}catch(e){toast('这不是电子胖胖的备份文件')}}
 
 /* ===== 路由与启动 ===== */
-function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt)renderDetail(mt[1]);else renderHome();setNav(mt&&mt[1]);}
+function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt){renderDetail(mt[1]);setNav('detail',mt[1])}else if(h==='#/spend'){renderSpend();setNav('spend')}else{renderHome();setNav('home')}}
 async function loadAll(){S.products=await DB.all('products');S.records=await DB.all('records');S.tags=(await DB.all('tags')).sort((a,b)=>a.createdAt-b.createdAt)}
 window.addEventListener('hashchange',()=>{$('#layer').innerHTML='';render();window.scrollTo(0,0)});
 (async()=>{const ok=await DB.open();
