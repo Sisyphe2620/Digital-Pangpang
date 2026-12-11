@@ -713,7 +713,7 @@ async function importData(file,m){if(!file)return;try{const d=JSON.parse(await f
   await loadAll();closeSheet(m);render();toast('导入完成')}catch(e){toast('这不是电子胖胖的备份文件')}}
 
 /* ===== GitHub 自动备份 ===== */
-const GH_EVERY_DAYS=30;
+const GH_EVERY_DAYS=15;
 async function buildBackup(withPhotos){return {app:'dianzi-pangpang',version:1,exportedAt:new Date().toISOString(),products:S.products,records:S.records,tags:S.tags,photos:withPhotos?await DB.all('photos'):[]}}
 function b64utf8(str){const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)}
 async function gh(path,opt={}){
