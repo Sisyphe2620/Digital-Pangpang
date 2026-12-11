@@ -686,12 +686,22 @@ function openSettings(){
    <div class="panel"><h3>💲 货币符号</h3><div class="field"><input id="sC" value="${esc(settings.cur)}" maxlength="4"></div></div>
    <div class="panel"><h3>💾 备份</h3><p class="note">数据都存在这台设备的浏览器里。换手机或清理浏览器前，记得先导出备份。</p>
     <div class="actions"><button class="btn sec" id="sExp">导出备份</button><button class="btn sec" id="sImp">导入备份</button></div></div>
+   <div class="panel"><h3>☁️ 自动备份到 GitHub</h3>
+    <p class="note">填好后，每个月第一次打开电子胖胖，会自动把数据备份到你的<b>私有</b>仓库。${LS.get('pp_ghLast',0)?'上次备份：'+new Date(LS.get('pp_ghLast',0)).toLocaleString():'还没有备份过'}</p>
+    <div class="field"><label>仓库（用户名/仓库名）</label><input id="gR" value="${esc(settings.ghRepo||'')}" placeholder="Sisyphe2620/Pangpang-Backup" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+    <div class="field"><label>访问令牌</label><input id="gT" type="password" value="${esc(settings.ghToken||'')}" placeholder="github_pat_…" autocomplete="off"></div>
+    <label class="sw" style="margin:4px 2px 12px"><input type="checkbox" id="gP" ${settings.ghPhotos?'checked':''}><span></span>备份时包含照片（文件会大很多）</label>
+    <div class="actions"><button class="btn sec" id="gNow">立即备份</button><button class="btn sec" id="gRes">从 GitHub 恢复</button></div></div>
    <div class="actions"><button class="btn" id="sOk">保存设置</button></div>`);
   m.querySelector('#sM').value=settings.model;
   m.querySelector('#sX').onclick=()=>closeSheet(m);
-  m.querySelector('#sOk').onclick=()=>{settings.apiKey=m.querySelector('#sK').value.trim();settings.model=m.querySelector('#sM').value;settings.cur=m.querySelector('#sC').value.trim()||'$';
+  m.querySelector('#sOk').onclick=()=>{saveGh();settings.apiKey=m.querySelector('#sK').value.trim();settings.model=m.querySelector('#sM').value;settings.cur=m.querySelector('#sC').value.trim()||'$';
     LS.set('pp_settings',settings);closeSheet(m);render();toast('设置已保存')};
   m.querySelector('#sExp').onclick=exportData;
+  const saveGh=()=>{settings.ghRepo=m.querySelector('#gR').value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\.git$/,'').replace(/\/+$/,'');settings.ghToken=m.querySelector('#gT').value.trim();settings.ghPhotos=m.querySelector('#gP').checked;LS.set('pp_settings',settings)};
+  const run=async(btn,fn,okMsg)=>{saveGh();const t=btn.textContent;btn.disabled=true;btn.textContent='处理中…';try{const r=await fn();if(r!==false){toast(okMsg);closeSheet(m)}}catch(e){toast(e.message)}finally{btn.disabled=false;btn.textContent=t}};
+  m.querySelector('#gNow').onclick=e=>run(e.currentTarget,ghBackup,'☁️ 已备份到 GitHub');
+  m.querySelector('#gRes').onclick=e=>run(e.currentTarget,ghRestore,'已从 GitHub 恢复');
   m.querySelector('#sImp').onclick=()=>{const inp=$('#fileImport');inp.value='';inp.onchange=()=>importData(inp.files[0],m);inp.click()}}
 async function exportData(){const photos=await DB.all('photos');
   const data={app:'dianzi-pangpang',version:1,exportedAt:new Date().toISOString(),products:S.products,records:S.records,tags:S.tags,photos};
@@ -702,13 +712,47 @@ async function importData(file,m){if(!file)return;try{const d=JSON.parse(await f
   for(const s of ['products','records','tags','photos'])for(const o of d[s]||[])await DB.put(s,o);
   await loadAll();closeSheet(m);render();toast('导入完成')}catch(e){toast('这不是电子胖胖的备份文件')}}
 
+/* ===== GitHub 自动备份 ===== */
+const GH_EVERY_DAYS=30;
+async function buildBackup(withPhotos){return {app:'dianzi-pangpang',version:1,exportedAt:new Date().toISOString(),products:S.products,records:S.records,tags:S.tags,photos:withPhotos?await DB.all('photos'):[]}}
+function b64utf8(str){const by=new TextEncoder().encode(str);let bin='';for(let i=0;i<by.length;i+=0x8000)bin+=String.fromCharCode.apply(null,by.subarray(i,i+0x8000));return btoa(bin)}
+async function gh(path,opt={}){
+  if(!settings.ghRepo||!settings.ghToken)throw new Error('还没填仓库和令牌');
+  const h={'Authorization':'Bearer '+settings.ghToken,'Accept':opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  if(opt.body)h['Content-Type']='application/json';
+  let res;try{res=await fetch('https://api.github.com/repos/'+settings.ghRepo+path,{method:opt.method||'GET',headers:h,body:opt.body})}catch(e){throw new Error('连不上 GitHub，请检查网络')}
+  if(!res.ok){let msg='';try{msg=(await res.json()).message}catch(e){}
+    throw Object.assign(new Error(res.status===401?'令牌无效或已过期':res.status===404?'找不到仓库，或令牌没有这个仓库的权限':res.status===403?'令牌权限不够（需要 Contents 读写权限）':(msg||'GitHub 返回错误 '+res.status)),{status:res.status})}
+  return opt.raw?res.text():res.json()}
+async function ghBackup(){
+  const repo=await gh('');
+  if(!repo.private)throw new Error('这个仓库是公开的，备份会被所有人看到，请换成私有仓库');
+  const data=await buildBackup(!!settings.ghPhotos),path=`backups/dianzi-pangpang-${today()}.json`;
+  let sha;try{sha=(await gh('/contents/'+path)).sha}catch(e){if(e.status!==404)throw e}
+  await gh('/contents/'+path,{method:'PUT',body:JSON.stringify(Object.assign({message:'电子胖胖自动备份 '+today(),content:b64utf8(JSON.stringify(data))},sha?{sha}:{}))});
+  LS.set('pp_ghLast',Date.now());return path}
+async function applyBackup(d){if(!d||d.app!=='dianzi-pangpang')throw new Error('这不是电子胖胖的备份文件');
+  for(const s of ['products','records','tags','photos'])for(const o of d[s]||[])await DB.put(s,o);
+  await loadAll();render()}
+async function ghRestore(){
+  let files;try{files=await gh('/contents/backups')}catch(e){if(e.status===404)throw new Error('仓库里还没有备份');throw e}
+  const f=(Array.isArray(files)?files:[]).filter(x=>/\.json$/.test(x.name)).sort((a,b)=>a.name<b.name?1:-1)[0];
+  if(!f)throw new Error('仓库里还没有备份');
+  const d=JSON.parse(await gh('/contents/'+f.path,{raw:true}));
+  if(!await dlg({title:'从 GitHub 恢复？',msg:`最新备份：${(d.exportedAt||'').slice(0,10)}，包含 ${(d.products||[]).length} 件商品、${(d.records||[]).length} 条记录。会和手机上现有的数据合并，不会删掉现有记录。`,ok:'恢复'}))return false;
+  await applyBackup(d);return true}
+async function autoBackup(){
+  if(!settings.ghRepo||!settings.ghToken||!S.records.length)return;
+  if(Date.now()-LS.get('pp_ghLast',0)<GH_EVERY_DAYS*864e5)return;
+  try{await ghBackup();toast('☁️ 已自动备份到 GitHub')}catch(e){toast('自动备份失败：'+e.message)}}
+
 /* ===== 路由与启动 ===== */
 function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt){renderDetail(mt[1]);setNav('detail',mt[1])}else if(h==='#/spend'){renderSpend();setNav('spend')}else{renderHome();setNav('home')}}
 async function loadAll(){S.products=await DB.all('products');S.records=await DB.all('records');S.tags=(await DB.all('tags')).sort((a,b)=>a.createdAt-b.createdAt)}
 window.addEventListener('hashchange',()=>{$('#layer').innerHTML='';render();window.scrollTo(0,0)});
 (async()=>{const ok=await DB.open();
   if(ok){await loadAll();if(!LS.get('pp_seeded',false)&&!S.tags.length){for(const n of ['水果','蔬菜','肉类','食物','电子','饮料','零食','日用品'])await addTag(n)}LS.set('pp_seeded',true)}
-  else toast('浏览器不支持本地存储，记录可能无法保存');render()})();
+  else toast('浏览器不支持本地存储，记录可能无法保存');render();if(ok)autoBackup()})();
 </script>
 </body>
 </html>
