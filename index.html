@@ -745,6 +745,20 @@ async function autoBackup(){
   if(!settings.ghRepo||!settings.ghToken||!S.records.length)return;
   if(Date.now()-LS.get('pp_ghLast',0)<GH_EVERY_DAYS*864e5)return;
   try{await ghBackup();toast('☁️ 已自动备份到 GitHub')}catch(e){toast('自动备份失败：'+e.message)}}
+async function autoSync(){
+  if(!settings.ghRepo||!settings.ghToken)return;
+  try{
+    const files=await gh('/contents/backups');
+    const f=(Array.isArray(files)?files:[]).filter(x=>/\.json$/.test(x.name)).sort((a,b)=>a.name<b.name?1:-1)[0];
+    if(!f||LS.get('pp_ghSync','')===f.sha)return;
+    const d=JSON.parse(await gh('/contents/'+f.path,{raw:true}));
+    if(!d||d.app!=='dianzi-pangpang')return;
+    const have={products:new Set(S.products.map(x=>x.id)),records:new Set(S.records.map(x=>x.id)),tags:new Set(S.tags.map(x=>x.id))};
+    const fresh=(d.records||[]).filter(r=>!have.records.has(r.id)).length+(d.products||[]).filter(p=>!have.products.has(p.id)).length;
+    await applyBackup(d);
+    LS.set('pp_ghSync',f.sha);
+    if(fresh)toast('☁️ 已同步 '+fresh+' 条新数据');
+  }catch(e){/* 打开时静默同步，失败不打扰，下次打开再试 */}}
 
 /* ===== 路由与启动 ===== */
 function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt){renderDetail(mt[1]);setNav('detail',mt[1])}else if(h==='#/spend'){renderSpend();setNav('spend')}else{renderHome();setNav('home')}}
@@ -752,7 +766,7 @@ async function loadAll(){S.products=await DB.all('products');S.records=await DB.
 window.addEventListener('hashchange',()=>{$('#layer').innerHTML='';render();window.scrollTo(0,0)});
 (async()=>{const ok=await DB.open();
   if(ok){await loadAll();if(!LS.get('pp_seeded',false)&&!S.tags.length){for(const n of ['水果','蔬菜','肉类','食物','电子','饮料','零食','日用品'])await addTag(n)}LS.set('pp_seeded',true)}
-  else toast('浏览器不支持本地存储，记录可能无法保存');render();if(ok)autoBackup()})();
+  else toast('浏览器不支持本地存储，记录可能无法保存');render();if(ok){await autoSync();autoBackup()}})();
 </script>
 </body>
 </html>
