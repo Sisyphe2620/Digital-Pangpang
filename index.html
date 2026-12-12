@@ -238,13 +238,14 @@ const ART={
  milk:{n:'奶蛋',s:`<path d="M34 44L54 22l20 22v60H34z" fill="url(#htL)"/><path d="M54 22l16-10 20 22-16 10z" fill="url(#htM)"/><path d="M74 44l16-10v58l-16 12z" fill="url(#htM)"/><path d="M54 58c-6 8-8 12-8 16a8 8 0 0016 0c0-4-2-8-8-16z" fill="#111"/>`},
  phone:{n:'电子',s:`<rect x="36" y="14" width="50" height="92" rx="10" fill="#111"/><rect x="41" y="24" width="40" height="70" rx="3" fill="url(#htL)"/><polyline points="45,80 54,70 62,76 76,52" fill="none"/><circle cx="76" cy="52" r="3" fill="#111"/><rect x="54" y="18" width="14" height="3" rx="1.5" fill="#fff"/>`},
  soap:{n:'日用品',s:`<rect x="48" y="14" width="30" height="8" rx="2" fill="#111"/><rect x="76" y="14" width="16" height="5" rx="2" fill="#111"/><rect x="56" y="22" width="14" height="16" fill="#111"/><rect x="38" y="38" width="50" height="66" rx="12" fill="url(#htL)"/><rect x="46" y="58" width="34" height="26" rx="4" fill="#fff"/><circle cx="24" cy="44" r="8" fill="#fff"/><circle cx="16" cy="62" r="5" fill="#fff"/><circle cx="102" cy="78" r="7" fill="#fff"/>`},
- shirt:{n:'衣服',s:`<path d="M42 20L26 28 12 48l16 10 6-6v50h52V52l6 6 16-10-14-20-16-8q-18 14-36 0z" fill="url(#htM)"/><path d="M42 20q18 14 36 0" fill="none"/><rect x="66" y="56" width="14" height="14" fill="#fff"/>`}
+ shirt:{n:'衣服',s:`<path d="M42 20L26 28 12 48l16 10 6-6v50h52V52l6 6 16-10-14-20-16-8q-18 14-36 0z" fill="url(#htM)"/><path d="M42 20q18 14 36 0" fill="none"/><rect x="66" y="56" width="14" height="14" fill="#fff"/>`},
+ car:{n:'出行',s:`<rect x="46" y="16" width="26" height="11" rx="2" fill="url(#htD)"/><text x="59" y="25" font-size="8" text-anchor="middle" fill="#fff" stroke="none" font-family="Anton,Impact,sans-serif">TAXI</text><path d="M28 60l13-25q3-6 10-6h20q7 0 10 6l14 25z" fill="url(#htL)"/><path d="M38 58l9-21h13v21zM65 37h8q4 0 6 4l8 17H65z" fill="#fff"/><path d="M8 64q0-8 8-8h88q8 0 8 8v20q0 6-6 6H14q-6 0-6-6z" fill="url(#htM)"/><rect x="12" y="68" width="96" height="7" fill="url(#htD)"/><circle cx="104" cy="63" r="3.5" fill="#fff"/><circle cx="34" cy="90" r="12" fill="#111"/><circle cx="86" cy="90" r="12" fill="#111"/><circle cx="34" cy="90" r="4" fill="#fff"/><circle cx="86" cy="90" r="4" fill="#fff"/>`}
 };
 const ART_KEYS=Object.keys(ART);
 const DOODLE=`<g stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M10 14l9 9M19 14l-9 9M14.5 11v15M7 18.5h15"/><path d="M88 108q4-6 8 0t8 0t8 0"/></g><circle cx="108" cy="18" r="3" fill="#111"/>`;
 function art(key,accent,mini){const a=ART[key]||ART.bag;
   return `<svg class="art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="54" r="38" fill="${accent||'#F6C343'}"/>${mini?'':`<rect x="10" y="78" width="24" height="24" rx="3" fill="#111" opacity=".9" transform="rotate(-14 22 90)"/>`}<g class="ol" stroke-linejoin="round">${a.s}</g><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${a.s}</g>${mini?'':DOODLE}</svg>`}
-const GUESS=[[/水果|苹果|香蕉|橙|桔|莓|葡萄|梨|桃|瓜|fruit/i,'apple'],[/蔬菜|菜|萝卜|番茄|西红柿|土豆|葱|veg/i,'carrot'],[/肉|鸡|牛|猪|羊|鱼|虾|海鲜|meat/i,'meat'],[/电子|数码|手机|电脑|耳机|电器|电/i,'phone'],[/零食|薯片|糖|饼干|巧克力|snack/i,'chips'],[/饮料|可乐|水|酒|咖啡|茶|汁|drink/i,'cola'],[/奶|乳|蛋|milk/i,'milk'],[/食物|食品|粮|米|面|主食|熟食|food/i,'bowl'],[/日用|清洁|洗|纸|卫生|洗护|家居/i,'soap'],[/衣|服|鞋|裤|帽|袜/i,'shirt'],[/购物|超市|商场/i,'cart']];
+const GUESS=[[/水果|苹果|香蕉|橙|桔|莓|葡萄|梨|桃|瓜|fruit/i,'apple'],[/蔬菜|菜|萝卜|番茄|西红柿|土豆|葱|veg/i,'carrot'],[/肉|鸡|牛|猪|羊|鱼|虾|海鲜|meat/i,'meat'],[/电子|数码|手机|电脑|耳机|电器|电/i,'phone'],[/零食|薯片|糖|饼干|巧克力|snack/i,'chips'],[/饮料|可乐|水|酒|咖啡|茶|汁|drink/i,'cola'],[/奶|乳|蛋|milk/i,'milk'],[/食物|食品|粮|米|面|主食|熟食|food/i,'bowl'],[/日用|清洁|洗|纸|卫生|洗护|家居/i,'soap'],[/衣|服|鞋|裤|帽|袜/i,'shirt'],[/打车|出租|出行|交通|汽车|开车|停车|油费|加油|车费|地铁|公交|uber|taxi|lyft/i,'car'],[/购物|超市|商场/i,'cart']];
 const guessArt=name=>{for(const [re,k] of GUESS)if(re.test(name))return k;return 'bag'};
 const hashColor=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return PALETTE[h%(PALETTE.length-1)]};
 const tagArt=t=>t.art||guessArt(t.name);
@@ -765,7 +766,7 @@ function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt){
 async function loadAll(){S.products=await DB.all('products');S.records=await DB.all('records');S.tags=(await DB.all('tags')).sort((a,b)=>a.createdAt-b.createdAt)}
 window.addEventListener('hashchange',()=>{$('#layer').innerHTML='';render();window.scrollTo(0,0)});
 (async()=>{const ok=await DB.open();
-  if(ok){await loadAll();if(!LS.get('pp_seeded',false)&&!S.tags.length){for(const n of ['水果','蔬菜','肉类','食物','电子','饮料','零食','日用品'])await addTag(n)}LS.set('pp_seeded',true)}
+  if(ok){await loadAll();if(!LS.get('pp_seeded',false)&&!S.tags.length){for(const n of ['水果','蔬菜','肉类','食物','电子','饮料','零食','日用品'])await addTag(n)}LS.set('pp_seeded',true);for(const t of S.tags)if(t.art==='bag'&&guessArt(t.name)==='car'){t.art='car';await DB.put('tags',t)}}
   else toast('浏览器不支持本地存储，记录可能无法保存');render();if(ok){await autoSync();autoBackup()}})();
 </script>
 </body>
