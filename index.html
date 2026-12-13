@@ -245,7 +245,7 @@ const ART_KEYS=Object.keys(ART);
 const DOODLE=`<g stroke="#111" stroke-width="2.4" fill="none" stroke-linecap="round"><path d="M10 14l9 9M19 14l-9 9M14.5 11v15M7 18.5h15"/><path d="M88 108q4-6 8 0t8 0t8 0"/></g><circle cx="108" cy="18" r="3" fill="#111"/>`;
 function art(key,accent,mini){const a=ART[key]||ART.bag;
   return `<svg class="art" viewBox="0 0 120 120" aria-hidden="true"><circle cx="70" cy="54" r="38" fill="${accent||'#F6C343'}"/>${mini?'':`<rect x="10" y="78" width="24" height="24" rx="3" fill="#111" opacity=".9" transform="rotate(-14 22 90)"/>`}<g class="ol" stroke-linejoin="round">${a.s}</g><g stroke="#111" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">${a.s}</g>${mini?'':DOODLE}</svg>`}
-const GUESS=[[/水果|苹果|香蕉|橙|桔|莓|葡萄|梨|桃|瓜|fruit/i,'apple'],[/蔬菜|菜|萝卜|番茄|西红柿|土豆|葱|veg/i,'carrot'],[/肉|鸡|牛|猪|羊|鱼|虾|海鲜|meat/i,'meat'],[/电子|数码|手机|电脑|耳机|电器|电/i,'phone'],[/零食|薯片|糖|饼干|巧克力|snack/i,'chips'],[/饮料|可乐|水|酒|咖啡|茶|汁|drink/i,'cola'],[/奶|乳|蛋|milk/i,'milk'],[/食物|食品|粮|米|面|主食|熟食|food/i,'bowl'],[/日用|清洁|洗|纸|卫生|洗护|家居/i,'soap'],[/衣|服|鞋|裤|帽|袜/i,'shirt'],[/打车|出租|出行|交通|汽车|开车|停车|油费|加油|车费|地铁|公交|uber|taxi|lyft/i,'car'],[/购物|超市|商场/i,'cart']];
+const GUESS=[[/乳制品|牛奶|酸奶|奶酪|芝士|黄油|奶油|冰淇淋|乳/i,'milk'],[/水果|苹果|香蕉|橙|桔|莓|葡萄|梨|桃|瓜|fruit/i,'apple'],[/蔬菜|菜|萝卜|番茄|西红柿|土豆|葱|veg/i,'carrot'],[/肉|鸡|牛|猪|羊|鱼|虾|海鲜|meat/i,'meat'],[/电子|数码|手机|电脑|耳机|电器|电/i,'phone'],[/零食|薯片|糖|饼干|巧克力|snack/i,'chips'],[/饮料|可乐|水|酒|咖啡|茶|汁|drink/i,'cola'],[/奶|蛋|milk/i,'milk'],[/日常食材|食材|食物|食品|粮|米|面|主食|熟食|food/i,'bowl'],[/日用|清洁|洗|纸|卫生|洗护|家居/i,'soap'],[/衣|服|鞋|裤|帽|袜/i,'shirt'],[/打车|出租|出行|交通|汽车|开车|停车|油费|加油|车费|地铁|公交|uber|taxi|lyft/i,'car'],[/购物|超市|商场/i,'cart']];
 const guessArt=name=>{for(const [re,k] of GUESS)if(re.test(name))return k;return 'bag'};
 const hashColor=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return PALETTE[h%(PALETTE.length-1)]};
 const tagArt=t=>t.art||guessArt(t.name);
@@ -334,11 +334,15 @@ function targetLine(rs,t){const c=chartSVG.last;if(!c||!rs.length||t<c.mn||t>c.m
   return `<line x1="${c.pl}" x2="${c.W-c.pr}" y1="${y}" y2="${y}" stroke="var(--down)" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${c.W-c.pr}" y="${y-4}" text-anchor="end" fill="var(--down)" font-size="10" font-weight="700">目标 ${(+t).toFixed(2)}</text></svg>`}
 
 /* ===== 首页 ===== */
+const FOOD_SUBS=['饮料','零食','水果','肉类','蔬菜','乳制品','日常食材'];
+const foodSubTags=()=>FOOD_SUBS.map(n=>S.tags.find(t=>norm(t.name)===norm(n))).filter(Boolean);
+const foodTagIds=()=>new Set(foodSubTags().map(t=>t.id));
 const SORT_LABEL={recent:'⇅ 最近记录',asc:'⇅ 价格 低→高',desc:'⇅ 价格 高→低'};
 function filtered(){
   const toks=S.q.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm);
   let list=S.products.filter(p=>{
     if(S.tag==='alert'){if(!hitTarget(p))return false}
+    else if(S.tag==='food'){const fids=foodTagIds();if(!(p.tags||[]).some(id=>fids.has(id)))return false}
     else if(S.tag!=='all'&&!(p.tags||[]).includes(S.tag))return false;
     if(!toks.length)return true;
     const hay=norm(p.brand)+'|'+norm(p.name)+'|'+norm(p.spec)+'|'+norm(tagNames(p).join('|'));
@@ -350,47 +354,64 @@ function filtered(){
   else list.sort((a,b)=>(b.last?.createdAt||b.p.createdAt)-(a.last?.createdAt||a.p.createdAt));
   return list}
 
-function renderHome(){
+function renderHome(food){
   const app=$('#app');const hits=S.products.filter(hitTarget).length;
+  if(food){if(S.tag!=='food'&&!foodTagIds().has(S.tag))S.tag='food'}
+  else if(S.tag==='food'||foodTagIds().has(S.tag))S.tag='all';
   const h=new Date().getHours(),hi=h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
   app.innerHTML=`
-  <div class="hello">${hi} 👋</div>
-  <div class="top"><h1 class="title">今天逛点啥？</h1><div class="pill">🛒 ${S.products.length}</div></div>
-  <div class="hero">
+  ${food?`<div class="top"><button class="pill" id="foodBack" style="cursor:pointer">‹ 首页</button><div class="pill">🍚 食物</div></div>
+  <div class="top"><h1 class="title">食物</h1></div>`:`<div class="hello">${hi} 👋</div>
+  <div class="top"><h1 class="title">今天逛点啥？</h1><div class="pill">🛒 ${S.products.length}</div></div>`}
+  ${food?'':`<div class="hero">
     <div class="hero-txt"><h2>${hits?'降价啦！':'价格探测器'}</h2>
       <p>${hits?`有 ${hits} 件商品降到了你的目标价`:S.products.length?`已记录 ${S.products.length} 件商品、${S.records.length} 次价格`:'拍下商品和价签，胖胖帮你记住每一次价格'}</p>
       <button class="pillbtn" id="heroBtn">${hits?'去看看':'拍照记一笔'}</button></div>
-    <div class="hero-art">${art('cart','#F6C343')}</div></div>
+    <div class="hero-art">${art('cart','#F6C343')}</div></div>`}
   <div class="search">${ICON.search}<input id="q" type="search" placeholder="搜品牌或商品，如：橡胶、苹果" value="${esc(S.q)}" autocomplete="off"><button class="x" id="qx" style="${S.q?'':'display:none'}">✕</button></div>
   <div class="sech"><h3>分类</h3><button class="see" id="tagMgr">管理 ›</button></div>
   <div class="cats" id="cats"></div>
   <div class="sech"><h3 id="listTitle">商品</h3><button class="sort" id="sortBtn">${SORT_LABEL[S.sort]}</button></div>
   <div class="count" id="count"></div>
   <div class="list" id="list"></div>`;
-  renderTagBar();renderList();
+  renderTagBar(food);renderList();
+  if(food)$('#foodBack').onclick=()=>{location.hash=''};
   const q=$('#q');q.oninput=()=>{S.q=q.value;$('#qx').style.display=S.q?'':'none';renderList()};
   $('#qx').onclick=()=>{S.q='';q.value='';$('#qx').style.display='none';renderList()};
   $('#sortBtn').onclick=()=>{S.sort={recent:'asc',asc:'desc',desc:'recent'}[S.sort];LS.set('pp_sort',S.sort);$('#sortBtn').textContent=SORT_LABEL[S.sort];renderList()};
-  $('#heroBtn').onclick=()=>{if(hits){S.tag='alert';renderTagBar();renderList();$('#listTitle').scrollIntoView({behavior:'smooth'})}else openAdd()};
+  if($('#heroBtn'))$('#heroBtn').onclick=()=>{if(hits){S.tag='alert';renderTagBar();renderList();$('#listTitle').scrollIntoView({behavior:'smooth'})}else openAdd()};
   $('#tagMgr').onclick=openTagManager;
 }
-function renderTagBar(){
+function renderTagBar(food){
   const box=$('#cats');if(!box)return;
-  if(S.tag!=='all'&&S.tag!=='alert'&&!S.tags.some(t=>t.id===S.tag))S.tag='all';
+  if(S.tag!=='all'&&S.tag!=='alert'&&S.tag!=='food'&&!S.tags.some(t=>t.id===S.tag))S.tag=food?'food':'all';
   const hits=S.products.filter(hitTarget).length;
   const cnt=id=>S.products.filter(p=>(p.tags||[]).includes(id)).length;
   const card=(id,name,sub,color,key)=>`<button class="cat ${S.tag===id?'on':''}" data-t="${id}" style="background:${color};color:${inkOn(color)}">${art(key,accentFor(color),true)}<b>${esc(name)}</b><small>${sub}</small></button>`;
-  box.innerHTML=card('all','全部',`${S.products.length} 件`,'#2F2F2F','bag')+
-    (hits||S.tag==='alert'?card('alert','降价提醒',`${hits} 件到价`,'#E8553D','cart'):'')+
-    S.tags.map(t=>card(t.id,t.name,`${cnt(t.id)} 件`,tagColor(t),tagArt(t))).join('')+
-    `<button class="cat add" id="catAdd"><span>＋</span><b>新建分类</b></button>`;
-  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.tag=(S.tag===t&&t!=='all')?'all':t;renderTagBar();renderList()});
-  $('#catAdd').onclick=async()=>{const t=await createTag();if(t)openStylePicker(t).then(()=>{renderTagBar();renderList()})};
+  if(food){
+    const fids=foodTagIds();
+    const fc=S.products.filter(p=>(p.tags||[]).some(id=>fids.has(id))).length;
+    box.innerHTML=card('food','全部食物',`${fc} 件`,'#EE8A3C','bowl')+
+      foodSubTags().map(t=>card(t.id,t.name,`${cnt(t.id)} 件`,tagColor(t),tagArt(t))).join('')+
+      `<button class="cat add" id="catAdd"><span>＋</span><b>新建分类</b></button>`;
+  }else{
+    const top=['日用品','出行'].map(n=>S.tags.find(t=>norm(t.name)===norm(n))).filter(Boolean);
+    const fids=foodTagIds();
+    const fc=S.products.filter(p=>(p.tags||[]).some(id=>fids.has(id))).length;
+    box.innerHTML=card('all','全部',`${S.products.length} 件`,'#2F2F2F','bag')+
+      (hits||S.tag==='alert'?card('alert','降价提醒',`${hits} 件到价`,'#E8553D','cart'):'')+
+      top.map(t=>card(t.id,t.name,`${cnt(t.id)} 件`,tagColor(t),tagArt(t))).join('')+
+      `<button class="cat" id="catFood" style="background:#EE8A3C;color:${inkOn('#EE8A3C')}">${art('bowl',accentFor('#EE8A3C'),true)}<b>食物</b><small>${fc} 件 ›</small></button>`+
+      `<button class="cat add" id="catAdd"><span>＋</span><b>新建分类</b></button>`;
+    const cf=$('#catFood');if(cf)cf.onclick=()=>{S.tag='food';location.hash='#/food'};
+  }
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.tag=(S.tag===t&&t!=='all'&&t!=='food')?(food?'food':'all'):t;renderTagBar(food);renderList()});
+  $('#catAdd').onclick=async()=>{const t=await createTag();if(t)openStylePicker(t).then(()=>{renderTagBar(food);renderList()})};
   const on=box.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function renderList(){
   const list=filtered(),box=$('#list');
-  const scopeName=S.tag==='all'?'商品':S.tag==='alert'?'降价提醒':tagName(S.tag);
+  const scopeName=S.tag==='all'?'商品':S.tag==='alert'?'降价提醒':S.tag==='food'?'全部食物':tagName(S.tag);
   $('#listTitle').textContent=scopeName;
   $('#count').innerHTML=S.q.trim()?`搜「${esc(S.q.trim())}」找到 ${list.length} 件`:`共 ${list.length} 件`;
   if(!S.products.length){box.innerHTML=`<div class="empty">${art('bag','#F6C343')}<br>胖胖还饿着呢～<br>点下面的相机，拍下商品和价签就能开始记录</div>`;return}
@@ -452,13 +473,36 @@ function renderSpend(){
     <div class="big">${money(total)}</div><p>${cmp}</p>
     <div class="bars">${bars.map(b=>`<button data-o="${b.o}" class="${b.o===off?'on':''}"><em>${b.v?Math.round(b.v):''}</em><i style="height:${Math.max(3,b.v/mx*56)}px"></i><span>${b.s}</span></button>`).join('')}</div></div>
   <div class="sech"><h3>按分类</h3></div>
-  <div class="panel">${cl.length?cl.map(c=>{const col=c.t?tagColor(c.t):'#D9D0C1',pc=total?c.v/total*100:0;return `<div class="crow"><div class="pic" style="background:${col}">${art(c.t?tagArt(c.t):'bag',accentFor(col),true)}</div><div class="cm"><div class="cn"><b>${c.t?esc(c.t.name):'未分类'}</b><span>${money(c.v)}</span></div><div class="cbar"><i style="width:${pc.toFixed(1)}%;background:${col}"></i></div><small>${c.n} 笔 · ${pc.toFixed(0)}%</small></div></div>`}).join(''):'<div class="note" style="text-align:center;margin:10px">暂无支出</div>'}</div>
+  <div class="panel">${cl.length?cl.map(c=>{const col=c.t?tagColor(c.t):'#D9D0C1',pc=total?c.v/total*100:0;return `<div class="crow" data-cat="${c.t?c.t.id:'_'}" role="button" style="cursor:pointer"><div class="pic" style="background:${col}">${art(c.t?tagArt(c.t):'bag',accentFor(col),true)}</div><div class="cm"><div class="cn"><b>${c.t?esc(c.t.name):'未分类'}</b><span>${money(c.v)}</span></div><div class="cbar"><i style="width:${pc.toFixed(1)}%;background:${col}"></i></div><small>${c.n} 笔 · ${pc.toFixed(0)}%</small></div></div>`}).join(''):'<div class="note" style="text-align:center;margin:10px">暂无支出</div>'}</div>
   <div class="sech"><h3>明细</h3></div>
   <div class="list">${list.length?list.map(r=>{const p=S.products.find(x=>x.id===r.productId)||{name:'（已删除的商品）'};
     return `<button class="card" data-id="${p.id||''}"><div class="info"><div class="pname">${esc(fullName(p))}</div><div class="meta">${r.date}${r.store?' · '+esc(r.store):''} · ${money(+r.price)} × ${fmtQ(r.qty)}</div></div><div class="right"><div class="price">${money(spendOf(r))}</div></div></button>`}).join(''):`<div class="empty">记一笔的时候打开「我买了」<br>这里就会算进支出</div>`}</div>`;
   app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{SP.mode=b.dataset.m;SP.off=0;LS.set('pp_spmode',SP.mode);renderSpend()});
   $('#pPrev').onclick=()=>{SP.off--;renderSpend()};$('#pNext').onclick=()=>{if(SP.off<0){SP.off++;renderSpend()}};
   app.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{SP.off=+b.dataset.o;renderSpend()});
+  app.querySelectorAll('.card[data-id]').forEach(c=>c.onclick=()=>{if(c.dataset.id)location.hash='#/p/'+c.dataset.id});
+  app.querySelectorAll('.crow[data-cat]').forEach(c=>c.onclick=()=>{location.hash='#/spend/c/'+c.dataset.cat});
+}
+
+function renderSpendCat(id){
+  const app=$('#app'),{mode,off}=SP,cur=periodRange(mode,off);
+  const t=id==='_'?null:S.tags.find(x=>x.id===id);
+  if(id!=='_'&&!t){location.hash='#/spend';return}
+  const list=buys(cur.from,cur.to).filter(r=>{const p=S.products.find(x=>x.id===r.productId);const ft=p&&S.tags.find(x=>(p.tags||[]).includes(x.id));return (ft?ft.id:'_')===id})
+    .sort((a,b)=>a.date===b.date?b.createdAt-a.createdAt:(a.date<b.date?1:-1));
+  const total=sumSpend(list),col=t?tagColor(t):'#D9D0C1';
+  app.innerHTML=`
+  <div class="top"><button class="pill" id="scBack" style="cursor:pointer">‹ 支出</button><div class="pill">🛍 ${list.length} 笔</div></div>
+  <div class="seg">${['day','week','month'].map(k=>`<button data-m="${k}" class="${mode===k?'on':''}">按${{day:'日',week:'周',month:'月'}[k]}</button>`).join('')}</div>
+  <div class="hero spend"><div class="pnav"><button id="pPrev" aria-label="上一期">‹</button><b>${cur.label}</b><button id="pNext" aria-label="下一期" ${off>=0?'disabled':''}>›</button></div>
+  <div style="display:flex;align-items:center;gap:12px;justify-content:center"><div class="pic" style="background:${col};width:52px;height:52px;border-radius:16px;overflow:hidden">${art(t?tagArt(t):'bag',accentFor(col),true)}</div><b style="font-size:20px">${t?esc(t.name):'未分类'}</b></div>
+    <p style="margin-top:8px">${cur.label}合计</p><div class="big">${money(total)}</div></div>
+  <div class="sech"><h3>明细</h3></div>
+  <div class="list">${list.length?list.map(r=>{const p=S.products.find(x=>x.id===r.productId)||{name:'（已删除的商品）'};
+    return `<button class="card" data-id="${p.id||''}"><div class="info"><div class="pname">${esc(fullName(p))}</div><div class="meta">${r.date}${r.store?' · '+esc(r.store):''} · ${money(+r.price)} × ${fmtQ(r.qty)}</div></div><div class="right"><div class="price">${money(spendOf(r))}</div></div></button>`}).join(''):`<div class="empty">这个周期里该分类还没有支出</div>`}</div>`;
+  $('#scBack').onclick=()=>{location.hash='#/spend'};
+  app.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{SP.mode=b.dataset.m;SP.off=0;LS.set('pp_spmode',SP.mode);renderSpendCat(id)});
+  $('#pPrev').onclick=()=>{SP.off--;renderSpendCat(id)};$('#pNext').onclick=()=>{if(SP.off<0){SP.off++;renderSpendCat(id)}};
   app.querySelectorAll('.card[data-id]').forEach(c=>c.onclick=()=>{if(c.dataset.id)location.hash='#/p/'+c.dataset.id});
 }
 
@@ -638,7 +682,7 @@ function editProduct(id){
     p.brand=m.querySelector('#eB').value.trim();p.name=n;p.spec=m.querySelector('#eS').value.trim();p.tags=[...sel];await DB.put('products',p);closeSheet(m);render();toast('已保存')}}
 
 /* ===== 分类管理 ===== */
-function refreshHome(){if($('#cats')){renderTagBar();renderList()}}
+function refreshHome(){if($('#cats')){renderTagBar(location.hash==='#/food');renderList()}}
 function openTagManager(){
   const m=openSheet(`<h2>管理分类 <button class="icon-btn sm" id="tmX">✕</button></h2>
    <div class="addrow"><input id="tmIn" placeholder="新分类名，如：水果"><button id="tmAdd">新建</button></div>
@@ -711,7 +755,7 @@ async function exportData(){const photos=await DB.all('photos');
 async function importData(file,m){if(!file)return;try{const d=JSON.parse(await file.text());if(d.app!=='dianzi-pangpang')throw 0;
   if(!await dlg({title:'导入备份？',msg:`包含 ${d.products.length} 件商品、${d.records.length} 条记录。会和现有数据合并。`,ok:'导入'}))return;
   for(const s of ['products','records','tags','photos'])for(const o of d[s]||[])await DB.put(s,o);
-  await loadAll();closeSheet(m);render();toast('导入完成')}catch(e){toast('这不是电子胖胖的备份文件')}}
+  await loadAll();await dedupeTags();closeSheet(m);render();toast('导入完成')}catch(e){toast('这不是电子胖胖的备份文件')}}
 
 /* ===== GitHub 自动备份 ===== */
 const GH_EVERY_DAYS=15;
@@ -732,9 +776,30 @@ async function ghBackup(){
   let sha;try{sha=(await gh('/contents/'+path)).sha}catch(e){if(e.status!==404)throw e}
   await gh('/contents/'+path,{method:'PUT',body:JSON.stringify(Object.assign({message:'电子胖胖自动备份 '+today(),content:b64utf8(JSON.stringify(data))},sha?{sha}:{}))});
   LS.set('pp_ghLast',Date.now());return path}
+/* 同名分类去重：种子分类与同步来的同名分类会重复，保留有商品的（都有/都空保留最早的），商品改指向保留的，删掉重复的 */
+async function dedupeTags(){
+  /* 旧「食物」分类改名「日常食材」（食物是大类入口）；已有日常食材则合并过去 */
+  const oldFood=S.tags.find(t=>norm(t.name)===norm('食物'));
+  if(oldFood){const daily=S.tags.find(t=>norm(t.name)===norm('日常食材'));
+    if(!daily){oldFood.name='日常食材';if(!oldFood.art)oldFood.art='bowl';await DB.put('tags',oldFood)}
+    else{for(const p of S.products)if((p.tags||[]).includes(oldFood.id)){p.tags=[...new Set(p.tags.map(id=>id===oldFood.id?daily.id:id))];await DB.put('products',p)}
+      await DB.del('tags',oldFood.id);S.tags=S.tags.filter(t=>t.id!==oldFood.id)}}
+  const groups={};for(const t of S.tags){const k=norm(t.name);(groups[k]=groups[k]||[]).push(t)}
+  const cnt=id=>S.products.filter(p=>(p.tags||[]).includes(id)).length;
+  for(const g of Object.values(groups)){
+    if(g.length<2)continue;
+    const keep=[...g].sort((a,b)=>cnt(b.id)-cnt(a.id)||(a.createdAt||0)-(b.createdAt||0))[0];
+    for(const dup of g){
+      if(dup.id===keep.id)continue;
+      for(const p of S.products){
+        if((p.tags||[]).includes(dup.id)){
+          p.tags=[...new Set(p.tags.map(id=>id===dup.id?keep.id:id))];
+          await DB.put('products',p)}}
+      await DB.del('tags',dup.id);
+      S.tags=S.tags.filter(t=>t.id!==dup.id)}}}
 async function applyBackup(d){if(!d||d.app!=='dianzi-pangpang')throw new Error('这不是电子胖胖的备份文件');
   for(const s of ['products','records','tags','photos'])for(const o of d[s]||[])await DB.put(s,o);
-  await loadAll();render()}
+  await loadAll();await dedupeTags();render()}
 async function ghRestore(){
   let files;try{files=await gh('/contents/backups')}catch(e){if(e.status===404)throw new Error('仓库里还没有备份');throw e}
   const f=(Array.isArray(files)?files:[]).filter(x=>/\.json$/.test(x.name)).sort((a,b)=>a.name<b.name?1:-1)[0];
@@ -762,11 +827,11 @@ async function autoSync(){
   }catch(e){/* 打开时静默同步，失败不打扰，下次打开再试 */}}
 
 /* ===== 路由与启动 ===== */
-function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/);if(mt){renderDetail(mt[1]);setNav('detail',mt[1])}else if(h==='#/spend'){renderSpend();setNav('spend')}else{renderHome();setNav('home')}}
+function render(){const h=location.hash;const mt=h.match(/^#\/p\/(.+)$/),mc=h.match(/^#\/spend\/c\/(.+)$/);if(mt){renderDetail(mt[1]);setNav('detail',mt[1])}else if(mc){renderSpendCat(mc[1]);setNav('spend')}else if(h==='#/spend'){renderSpend();setNav('spend')}else if(h==='#/food'){renderHome(true);setNav('home')}else{renderHome();setNav('home')}}
 async function loadAll(){S.products=await DB.all('products');S.records=await DB.all('records');S.tags=(await DB.all('tags')).sort((a,b)=>a.createdAt-b.createdAt)}
 window.addEventListener('hashchange',()=>{$('#layer').innerHTML='';render();window.scrollTo(0,0)});
 (async()=>{const ok=await DB.open();
-  if(ok){await loadAll();if(!LS.get('pp_seeded',false)&&!S.tags.length){for(const n of ['水果','蔬菜','肉类','食物','电子','饮料','零食','日用品'])await addTag(n)}LS.set('pp_seeded',true);for(const t of S.tags)if(t.art==='bag'&&guessArt(t.name)==='car'){t.art='car';await DB.put('tags',t)}}
+  if(ok){await loadAll();if(!LS.get('pp_seeded',false)&&!S.tags.length){for(const n of ['日用品','出行','饮料','零食','水果','肉类','蔬菜','乳制品','日常食材'])await addTag(n)}LS.set('pp_seeded',true);for(const t of S.tags)if(t.art==='bag'&&guessArt(t.name)==='car'){t.art='car';await DB.put('tags',t)}await dedupeTags()}
   else toast('浏览器不支持本地存储，记录可能无法保存');render();if(ok){await autoSync();autoBackup()}})();
 </script>
 </body>
