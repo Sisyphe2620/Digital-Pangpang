@@ -373,12 +373,24 @@ function updateFoodHero(){const t=$('#heroTitle');if(!t)return;const fh=foodHero
   t.textContent=fh.title;
   $('#heroCount').textContent=`已记录 ${fh.prods} 件商品、${fh.recs} 次价格`;
   $('#heroAmount').textContent=money(fh.total)}
+function homeHeroStats(){
+  const sel=(S.tag!=='all'&&S.tag!=='alert')?S.tags.find(t=>t.id===S.tag):null;
+  const fp=S.tag==='all'?null:new Set(S.products.filter(p=>S.tag==='alert'?hitTarget(p):(p.tags||[]).includes(sel?sel.id:'')).map(p=>p.id));
+  const now=new Date(),mp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const mr=S.records.filter(r=>(!fp||fp.has(r.productId))&&(r.date||'').startsWith(mp));
+  return {title:'本月'+(S.tag==='all'?'全部':S.tag==='alert'?'降价提醒':sel?sel.name:'全部'),
+    prods:new Set(mr.map(r=>r.productId)).size,recs:mr.length,
+    total:mr.filter(r=>r.bought).reduce((x,r)=>x+(+r.price||0)*(+r.qty||1),0)}}
+function updateHomeHero(){const t=$('#heroTitle');if(!t)return;const hh=homeHeroStats();
+  t.textContent=hh.title;
+  $('#heroCount').textContent=`已记录 ${hh.prods} 件商品、${hh.recs} 次价格`;
+  $('#heroAmount').textContent=money(hh.total)}
 function renderHome(food){
   const app=$('#app');const hits=S.products.filter(hitTarget).length;
   if(food){if(S.tag!=='food'&&!foodTagIds().has(S.tag))S.tag='food'}
   else if(S.tag==='food'||foodTagIds().has(S.tag))S.tag='all';
   const h=new Date().getHours(),hi=h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
-  const fh=food?foodHeroStats():null;
+  const fh=food?foodHeroStats():homeHeroStats();
   app.innerHTML=`
   ${food?`<div class="top"><button class="pill" id="foodBack" style="cursor:pointer">‹ 首页</button><div class="pill">🍚 食物</div></div>
   <div class="top"><h1 class="title">食物</h1></div>`:`<div class="hello">${hi} 👋</div>
@@ -388,9 +400,9 @@ function renderHome(food){
       <p id="heroCount">已记录 ${fh.prods} 件商品、${fh.recs} 次价格</p>
       <div class="pillbtn amount" id="heroAmount">${money(fh.total)}</div></div>
     <div class="hero-art food-art"><div class="fa-main">${art('bowl','#7B6CF6')}</div><div class="fa-sub">${art('cola','#F6C343')}</div></div></div>`:`<div class="hero">
-    <div class="hero-txt"><h2>${hits?'降价啦！':'价格探测器'}</h2>
-      <p>${hits?`有 ${hits} 件商品降到了你的目标价`:S.products.length?`已记录 ${S.products.length} 件商品、${S.records.length} 次价格`:'拍下商品和价签，胖胖帮你记住每一次价格'}</p>
-      <button class="pillbtn" id="heroBtn">${hits?'去看看':'拍照记一笔'}</button></div>
+    <div class="hero-txt"><h2 id="heroTitle">${esc(fh.title)}</h2>
+      <p id="heroCount">已记录 ${fh.prods} 件商品、${fh.recs} 次价格</p>
+      <div class="pillbtn amount" id="heroAmount">${money(fh.total)}</div></div>
     <div class="hero-art">${art('cart','#F6C343')}</div></div>`}
   <div class="search">${ICON.search}<input id="q" type="search" placeholder="搜品牌或商品，如：橡胶、苹果" value="${esc(S.q)}" autocomplete="off"><button class="x" id="qx" style="${S.q?'':'display:none'}">✕</button></div>
   <div class="sech"><h3>分类</h3><button class="see" id="tagMgr">管理 ›</button></div>
@@ -403,7 +415,6 @@ function renderHome(food){
   const q=$('#q');q.oninput=()=>{S.q=q.value;$('#qx').style.display=S.q?'':'none';renderList()};
   $('#qx').onclick=()=>{S.q='';q.value='';$('#qx').style.display='none';renderList()};
   $('#sortBtn').onclick=()=>{S.sort={recent:'asc',asc:'desc',desc:'recent'}[S.sort];LS.set('pp_sort',S.sort);$('#sortBtn').textContent=SORT_LABEL[S.sort];renderList()};
-  if($('#heroBtn'))$('#heroBtn').onclick=()=>{if(hits){S.tag='alert';renderTagBar();renderList();$('#listTitle').scrollIntoView({behavior:'smooth'})}else openAdd()};
   $('#tagMgr').onclick=openTagManager;
 }
 function renderTagBar(food){
@@ -429,7 +440,7 @@ function renderTagBar(food){
       `<button class="cat add" id="catAdd"><span>＋</span><b>新建分类</b></button>`;
     const cf=$('#catFood');if(cf)cf.onclick=()=>{S.tag='food';location.hash='#/food'};
   }
-  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.tag=(S.tag===t&&t!=='all'&&t!=='food')?(food?'food':'all'):t;renderTagBar(food);renderList();if(food)updateFoodHero()});
+  box.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const t=b.dataset.t;S.tag=(S.tag===t&&t!=='all'&&t!=='food')?(food?'food':'all'):t;renderTagBar(food);renderList();if(food)updateFoodHero();else updateHomeHero()});
   $('#catAdd').onclick=async()=>{const t=await createTag();if(t)openStylePicker(t).then(()=>{renderTagBar(food);renderList()})};
   const on=box.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'nearest'});
 }
