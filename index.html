@@ -454,7 +454,7 @@ function setNav(view,pid){
   let n=$('#nav');if(!n){n=document.createElement('nav');n.className='nav';n.id='nav';document.body.appendChild(n)}
   const b=(id,icon,label,on,cls='')=>`<button class="${on?'on':''} ${cls}" id="${id}" aria-label="${label}">${icon}${on?label:''}</button>`;
   n.innerHTML=b('nHome',ICON.home,'首页',view==='home')+b('nSpend',ICON.chart,'支出',view==='spend')+b('nCam',ICON.cam,'记一笔',false,'cam')+b('nTag',ICON.tag,'分类',false)+b('nSet',ICON.set,'设置',false);
-  $('#nHome').onclick=()=>{if(view==='home')window.scrollTo({top:0,behavior:'smooth'});else location.hash=''};
+  $('#nHome').onclick=()=>{S.tag='all';S.q='';if(location.hash&&location.hash!=='#')location.hash='';else{renderHome();setNav('home');window.scrollTo({top:0,behavior:'smooth'})}};
   $('#nSpend').onclick=()=>{if(view==='spend')window.scrollTo({top:0,behavior:'smooth'});else location.hash='#/spend'};
   $('#nCam').onclick=()=>openAdd(pid||undefined);
   $('#nTag').onclick=openTagManager;$('#nSet').onclick=openSettings}
