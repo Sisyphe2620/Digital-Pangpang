@@ -33,6 +33,12 @@ input,select{font:inherit;font-size:16px;color:var(--ink)}
 .pillbtn{border:0;background:#141414;color:#fff;border-radius:999px;padding:10px 18px;font-weight:700;font-size:14px}
 .hero-art{position:absolute;right:-8px;bottom:-10px;width:50%;max-width:200px}
 .hero-art svg{width:100%;height:auto;display:block}
+.hero.food{background:#EE8A3C}
+.hero.food .hero-txt{width:68%}
+.pillbtn.amount{display:inline-block;min-width:178px;text-align:center;padding:12px 36px;font-size:24px;font-family:Anton,Impact,"PingFang SC",sans-serif;letter-spacing:.5px}
+.hero-art.food-art{width:46%;max-width:190px}
+.hero-art.food-art .fa-main{width:84%}
+.hero-art.food-art .fa-sub{position:absolute;right:2px;bottom:-2px;width:48%}
 .search{display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:0 16px;margin-top:14px;border:1.5px solid transparent}
 .search:focus-within{border-color:var(--ink)}
 .search svg{width:18px;height:18px;flex:none}
@@ -369,11 +375,11 @@ function renderHome(food){
   ${food?`<div class="top"><button class="pill" id="foodBack" style="cursor:pointer">‹ 首页</button><div class="pill">🍚 食物</div></div>
   <div class="top"><h1 class="title">食物</h1></div>`:`<div class="hello">${hi} 👋</div>
   <div class="top"><h1 class="title">今天逛点啥？</h1><div class="pill">🛒 ${S.products.length}</div></div>`}
-  ${food?`<div class="hero">
+  ${food?`<div class="hero food">
     <div class="hero-txt"><h2>本月饮食</h2>
       <p>已记录 ${fmProds} 件商品、${fmRecs} 次价格</p>
-      <div class="pillbtn" style="display:inline-block">${money(fmTotal)}</div></div>
-    <div class="hero-art">${art('cart','#F6C343')}</div></div>`:`<div class="hero">
+      <div class="pillbtn amount">${money(fmTotal)}</div></div>
+    <div class="hero-art food-art"><div class="fa-main">${art('bowl','#7B6CF6')}</div><div class="fa-sub">${art('cola','#F6C343')}</div></div></div>`:`<div class="hero">
     <div class="hero-txt"><h2>${hits?'降价啦！':'价格探测器'}</h2>
       <p>${hits?`有 ${hits} 件商品降到了你的目标价`:S.products.length?`已记录 ${S.products.length} 件商品、${S.records.length} 次价格`:'拍下商品和价签，胖胖帮你记住每一次价格'}</p>
       <button class="pillbtn" id="heroBtn">${hits?'去看看':'拍照记一笔'}</button></div>
