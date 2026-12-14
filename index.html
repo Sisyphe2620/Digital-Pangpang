@@ -359,11 +359,21 @@ function renderHome(food){
   if(food){if(S.tag!=='food'&&!foodTagIds().has(S.tag))S.tag='food'}
   else if(S.tag==='food'||foodTagIds().has(S.tag))S.tag='all';
   const h=new Date().getHours(),hi=h<11?'早上好':h<14?'中午好':h<18?'下午好':'晚上好';
+  let fmTotal=0,fmProds=0,fmRecs=0;
+  if(food){const fids=foodTagIds(),fp=new Set(S.products.filter(p=>(p.tags||[]).some(id=>fids.has(id))).map(p=>p.id));
+    const now=new Date(),mp=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+    const mr=S.records.filter(r=>fp.has(r.productId)&&(r.date||'').startsWith(mp));
+    fmRecs=mr.length;fmProds=new Set(mr.map(r=>r.productId)).size;
+    fmTotal=mr.filter(r=>r.bought).reduce((x,r)=>x+(+r.price||0)*(+r.qty||1),0)}
   app.innerHTML=`
   ${food?`<div class="top"><button class="pill" id="foodBack" style="cursor:pointer">‹ 首页</button><div class="pill">🍚 食物</div></div>
   <div class="top"><h1 class="title">食物</h1></div>`:`<div class="hello">${hi} 👋</div>
   <div class="top"><h1 class="title">今天逛点啥？</h1><div class="pill">🛒 ${S.products.length}</div></div>`}
-  ${food?'':`<div class="hero">
+  ${food?`<div class="hero">
+    <div class="hero-txt"><h2>本月饮食</h2>
+      <p>已记录 ${fmProds} 件商品、${fmRecs} 次价格</p>
+      <div class="pillbtn" style="display:inline-block">${money(fmTotal)}</div></div>
+    <div class="hero-art">${art('cart','#F6C343')}</div></div>`:`<div class="hero">
     <div class="hero-txt"><h2>${hits?'降价啦！':'价格探测器'}</h2>
       <p>${hits?`有 ${hits} 件商品降到了你的目标价`:S.products.length?`已记录 ${S.products.length} 件商品、${S.records.length} 次价格`:'拍下商品和价签，胖胖帮你记住每一次价格'}</p>
       <button class="pillbtn" id="heroBtn">${hits?'去看看':'拍照记一笔'}</button></div>
