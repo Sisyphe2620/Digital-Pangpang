@@ -185,6 +185,11 @@ input,select{font:inherit;font-size:16px;color:var(--ink)}
 .bars em{font-style:normal;font-size:9px;opacity:.8}
 .bars span{font-size:10px;opacity:.85;white-space:nowrap}
 .bars button.on span{opacity:1;font-weight:800}
+.bars.year{gap:3px}
+.bars.year i{max-width:18px}
+.bars.year em{font-size:8px}
+.bars.year span{font-size:9px}
+.bars button:disabled{opacity:.45}
 .crow{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .crow:first-child{border-top:0}
 .cm{flex:1;min-width:0}
@@ -493,8 +498,9 @@ function renderSpend(){
   const app=$('#app'),{mode,off}=SP,cur=periodRange(mode,off),prev=periodRange(mode,off-1);
   const list=buys(cur.from,cur.to).sort((a,b)=>a.date===b.date?b.createdAt-a.createdAt:(a.date<b.date?1:-1));
   const total=sumSpend(list),pt=sumSpend(buys(prev.from,prev.to));
-  const N=mode==='day'?7:mode==='week'?8:6,bars=[];
-  for(let i=N-1;i>=0;i--){const p=periodRange(mode,off-i);bars.push({o:off-i,v:sumSpend(buys(p.from,p.to)),s:p.short})}
+  const bars=[];
+  if(mode==='month'){const mi=((new Date().getMonth()+off)%12+12)%12;for(let i=0;i<12;i++){const o=off-mi+i,p=periodRange(mode,o);bars.push({o,v:sumSpend(buys(p.from,p.to)),s:p.short})}}
+  else{const N=mode==='day'?7:8;for(let i=N-1;i>=0;i--){const p=periodRange(mode,off-i);bars.push({o:off-i,v:sumSpend(buys(p.from,p.to)),s:p.short})}}
   const mx=Math.max(...bars.map(b=>b.v),1);
   const cats={};for(const r of list){const p=S.products.find(x=>x.id===r.productId);const t=p&&S.tags.find(x=>(p.tags||[]).includes(x.id));const k=t?t.id:'_';(cats[k]=cats[k]||{t,v:0,n:0});cats[k].v+=spendOf(r);cats[k].n++}
   const cl=Object.values(cats).sort((a,b)=>b.v-a.v);
@@ -506,7 +512,7 @@ function renderSpend(){
   <div class="seg">${['day','week','month'].map(k=>`<button data-m="${k}" class="${mode===k?'on':''}">按${{day:'日',week:'周',month:'月'}[k]}</button>`).join('')}</div>
   <div class="hero spend"><div class="pnav"><button id="pPrev" aria-label="上一期">‹</button><b>${cur.label}</b><button id="pNext" aria-label="下一期" ${off>=0?'disabled':''}>›</button></div>
     <div class="big">${money(total)}</div><p>${cmp}</p>
-    <div class="bars">${bars.map(b=>`<button data-o="${b.o}" class="${b.o===off?'on':''}"><em>${b.v?Math.round(b.v):''}</em><i style="height:${Math.max(3,b.v/mx*56)}px"></i><span>${b.s}</span></button>`).join('')}</div></div>
+    <div class="bars${mode==='month'?' year':''}">${bars.map(b=>`<button data-o="${b.o}" class="${b.o===off?'on':''}" ${b.o>0?'disabled':''}><em>${b.v?Math.round(b.v):''}</em><i style="height:${Math.max(3,b.v/mx*56)}px"></i><span>${b.s}</span></button>`).join('')}</div></div>
   <div class="sech"><h3>按分类</h3></div>
   <div class="panel">${cl.length?cl.map(c=>{const col=c.t?tagColor(c.t):'#D9D0C1',pc=total?c.v/total*100:0;return `<div class="crow" data-cat="${c.t?c.t.id:'_'}" role="button" style="cursor:pointer"><div class="pic" style="background:${col}">${art(c.t?tagArt(c.t):'bag',accentFor(col),true)}</div><div class="cm"><div class="cn"><b>${c.t?esc(c.t.name):'未分类'}</b><span>${money(c.v)}</span></div><div class="cbar"><i style="width:${pc.toFixed(1)}%;background:${col}"></i></div><small>${c.n} 笔 · ${pc.toFixed(0)}%</small></div></div>`}).join(''):'<div class="note" style="text-align:center;margin:10px">暂无支出</div>'}</div>
   <div class="sech"><h3>明细</h3></div>
