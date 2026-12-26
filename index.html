@@ -260,7 +260,7 @@ const GUESS=[[/乳制品|牛奶|酸奶|奶酪|芝士|黄油|奶油|冰淇淋|乳
 const guessArt=name=>{for(const [re,k] of GUESS)if(re.test(name))return k;return 'bag'};
 const hashColor=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))>>>0;return PALETTE[h%(PALETTE.length-1)]};
 const tagArt=t=>t.art||guessArt(t.name);
-const TAG_COLOR_OVERRIDE={'住房':'#5B7BD5'};
+const TAG_COLOR_OVERRIDE={'住房':'#5B7BD5','水果':'#F08BB4','肉类':'#E8553D'};
 const tagColor=t=>TAG_COLOR_OVERRIDE[t.name]||t.color||hashColor(t.name);
 const ICON={
  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
