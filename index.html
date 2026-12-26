@@ -435,7 +435,7 @@ function renderTagBar(food){
       foodSubTags().map(t=>card(t.id,t.name,`${cnt(t.id)} 件`,tagColor(t),tagArt(t))).join('')+
       `<button class="cat add" id="catAdd"><span>＋</span><b>新建分类</b></button>`;
   }else{
-    const top=['日用品','出行'].map(n=>S.tags.find(t=>norm(t.name)===norm(n))).filter(Boolean);
+    const top=S.tags;
     const fids=foodTagIds();
     const fc=S.products.filter(p=>(p.tags||[]).some(id=>fids.has(id))).length;
     box.innerHTML=card('all','全部',`${S.products.length} 件`,'#2F2F2F','bag')+
